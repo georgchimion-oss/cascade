@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methodology — Cascade</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-dot"></span>
+      Cascade
+      <span class="brand-meta">OPS · 2026.05.13</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="https://georg.miami" target="_blank" rel="noopener">georg.miami</a>
+    </div>
+  </div>
+</nav>
+
+<div class="scenario-prebar">
+  <div class="scenario-prebar-inner">
+    <a href="index.html" class="back-link">◂ Home</a>
+    <span class="tag-label">Document · Methodology v1</span>
+  </div>
+</div>
+
+<article class="prose" data-screen-label="03 Methodology">
+  <div class="meta-stack">Document · MET-001 · v1.0 · 2026.05.13</div>
+  <h1>Methodology</h1>
+  <p class="lede">How Cascade maps a global event to public-company exposure, what data feeds the answer, and what the POC deliberately doesn't try to do.</p>
+
+  <h2><span class="num">§ 01</span>Pipeline</h2>
+  <p>v1 is hand-curated. v2 replaces the hand-curation with Claude-driven NLP extraction over the full S&amp;P 500 corpus.</p>
+  <pre>Scenario definition          → 3 maritime chokepoints
+        ↓
+Corpus selection             → EDGAR full-text search + curated S&P-100 names
+        ↓
+Filing retrieval             → SEC EDGAR REST API (most recent 10-K per company)
+        ↓
+Verbatim extraction          → Sentence-window extraction around the keyword
+        ↓
+Tri-axis scoring             → Geographic / commodity / concentration (0–3 each)
+        ↓
+Composite + confidence       → 0–9 sum; explicit / implicit / inferred tier
+        ↓
+Static render                → cascade.georg.miami</pre>
+
+  <h2><span class="num">§ 02</span>Scoring rubric</h2>
+  <div class="scoring-grid">
+    <div class="dimension">
+      <h4>Geographic exposure</h4>
+      <div class="desc">Does the 10-K name the affected region?</div>
+      <div class="scale">
+        <div class="score">0</div><div>No regional mention</div>
+        <div class="score">1</div><div>Region implied via broader geography</div>
+        <div class="score">2</div><div>Region named in segment data or general risk language</div>
+        <div class="score">3</div><div>Region named explicitly in Item 1A or Item 7</div>
+      </div>
+    </div>
+    <div class="dimension">
+      <h4>Commodity exposure</h4>
+      <div class="desc">Does the company depend on a commodity that transits the chokepoint?</div>
+      <div class="scale">
+        <div class="score">0</div><div>No commodity dependency</div>
+        <div class="score">1</div><div>Generic commodity exposure</div>
+        <div class="score">2</div><div>Specific commodity transits the chokepoint</div>
+        <div class="score">3</div><div>Critical / single-commodity dependency on chokepoint flow</div>
+      </div>
+    </div>
+    <div class="dimension">
+      <h4>Concentration / single-source</h4>
+      <div class="desc">Single-source supplier or supplier-region risk disclosed?</div>
+      <div class="scale">
+        <div class="score">0</div><div>No concentration disclosed</div>
+        <div class="score">1</div><div>General supplier-concentration language</div>
+        <div class="score">2</div><div>Specific supplier or supplier region named</div>
+        <div class="score">3</div><div>Disclosed single-source dependency or material concentration risk</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Confidence tiers</h3>
+  <ul>
+    <li><span class="confidence-tag" data-conf="explicit">Explicit</span> — the 10-K names the specific region, chokepoint, or supplier by name.</li>
+    <li><span class="confidence-tag" data-conf="implicit">Implicit</span> — the filing describes a dependency that includes the chokepoint but does not call it out by name.</li>
+    <li><span class="confidence-tag" data-conf="inferred">Inferred</span> — score relies on industry context plus a thin disclosure. Flagged in the UI.</li>
+  </ul>
+
+  <h3>A worked example</h3>
+  <p>Par Pacific Holdings (PARR), 2025 10-K:</p>
+  <blockquote>
+    The Russia-Ukraine war, the Israel-Palestine conflict, the political activity in Venezuela, Houthi-related disruptions in the Red Sea, and tensions involving Iran and the Strait of Hormuz have all continued to disrupt global trade patterns, increase crude oil price volatility, and, at times, increase freight costs and delivery times.
+  </blockquote>
+  <ul>
+    <li>Geographic = 3 (names Iran + Strait of Hormuz explicitly)</li>
+    <li>Commodity = 3 (crude oil — exactly what transits the chokepoint)</li>
+    <li>Concentration = 2 (refining is single-source dependent on crude feedstock supply)</li>
+    <li><strong style="color:var(--text);font-weight:500;">Composite = 8, Confidence = Explicit</strong></li>
+  </ul>
+  <p>By contrast, ExxonMobil's 2025 10-K does not use the phrase "Strait of Hormuz" anywhere. Its Middle East presence is described through Saudi-joint-venture segment data plus general "geopolitical" risk-factor language. That earns implicit confidence at the same geographic level — a different evidence quality despite higher absolute exposure. This contrast is the most important insight from the v1 corpus.</p>
+
+  <h2><span class="num">§ 03</span>Data sources used in v1</h2>
+  <table class="source-table">
+    <thead>
+      <tr><th>Source</th><th>Access</th><th>Used For</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>SEC EDGAR REST API</td><td>Free · <code>User-Agent</code> required · 10 req/sec</td><td>Filing index + 10-K retrieval</td></tr>
+      <tr><td>EDGAR Full-Text Search</td><td>Free</td><td>Identify candidate corpus per scenario</td></tr>
+      <tr><td>UN Comtrade API</td><td>Free with registration</td><td>Commodity trade-flow context in scenarios</td></tr>
+      <tr><td>US Census USA Trade Online</td><td>Free with key</td><td>HS-code import flow references</td></tr>
+      <tr><td>NASA Worldview Snapshots</td><td>Free · no key</td><td>Satellite imagery for chokepoint hero panels (MODIS, Blue Marble)</td></tr>
+      <tr><td>Copernicus Sentinel-2 / Sentinel-1</td><td>Free with registration</td><td>Cited for illustrative imagery; full tiles deferred to v2</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">§ 04</span>Data sources NOT used in v1</h2>
+  <table class="source-table">
+    <thead>
+      <tr><th>Source</th><th>Why deferred</th><th>Reserved for</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GDELT 2.0</td><td>Real-time triggering not needed for static demo</td><td>v2 — live event auto-fire</td></tr>
+      <tr><td>ImportYeti</td><td>Scraping fragility; rate-limited free tier</td><td>v2/v3 — tier-1 supplier validation</td></tr>
+      <tr><td>AISStream.io</td><td>Real-time AIS unnecessary for cached scenarios</td><td>v3 — chokepoint vessel-density overlay</td></tr>
+      <tr><td>ACLED</td><td>Registration barrier; weekly cadence</td><td>v2 — geopolitical violence overlay</td></tr>
+      <tr><td>GLEIF LEI</td><td>Entity resolution unnecessary at v1 scale</td><td>v2 — disambiguate 500+ filers</td></tr>
+      <tr><td>Wikidata SPARQL</td><td>Sparse for non-US subsidiaries</td><td>v2 — foreign-supplier graph</td></tr>
+      <tr><td>Bloomberg SPLC · FactSet SCR · Sayari · Panjiva</td><td>Paid · the moat for commercial tools</td><td>Deliberately not matched — Cascade stops at the free-data ceiling</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">§ 05</span>The Reg S-K caveat</h2>
+  <p>In 2020, SEC Regulation S-K Item 101(c) was modernized away from a prescriptive "name your principal suppliers" rule toward a <strong style="color:var(--text);font-weight:500;">principles-based materiality standard</strong>.</p>
+  <p>The practical effect for Cascade:</p>
+  <ul>
+    <li>Some public companies that <em>would have</em> disclosed supplier identity under the old rule are now legally permitted to stay silent.</li>
+    <li>Risk-factor disclosures (Item 1A) and MD&amp;A (Item 7) remain the practical homes for chokepoint language — but it is unstructured prose, not tagged data.</li>
+    <li>No XBRL concept tags supplier identity. Supplier extraction is fundamentally an NLP problem.</li>
+  </ul>
+  <p>This shift is exactly why Cascade names the dimensions of <em>what's disclosed vs. what's hidden</em> as a feature rather than a footnote.</p>
+
+  <h2><span class="num">§ 06</span>Known limitations</h2>
+  <ol>
+    <li><strong style="color:var(--text);font-weight:500;">Coverage is shallow.</strong> v1 has 30 companies. Full S&amp;P 500 coverage requires automated extraction.</li>
+    <li><strong style="color:var(--text);font-weight:500;">No tier-2 or tier-3 visibility.</strong> If a public company's tier-1 supplier is a private foreign manufacturer dependent on a chokepoint, that chain is invisible in EDGAR.</li>
+    <li><strong style="color:var(--text);font-weight:500;">Historical bias.</strong> Filings reflect what management chose to disclose at the time of filing.</li>
+    <li><strong style="color:var(--text);font-weight:500;">EDGAR full-text search has recall gaps</strong> for image-based PDFs and older filings.</li>
+    <li><strong style="color:var(--text);font-weight:500;">Maritime chokepoints are easier to model than non-maritime risks.</strong> An undersea-cable cut affecting fintech infrastructure is harder to capture.</li>
+    <li><strong style="color:var(--text);font-weight:500;">Survivorship bias.</strong> Companies that failed under prior disruption stop filing.</li>
+  </ol>
+
+  <h2><span class="num">§ 07</span>What changes in v2</h2>
+  <table class="source-table">
+    <thead>
+      <tr><th>Aspect</th><th>v1 (now)</th><th>v2 (proposed)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Corpus</td><td>30 hand-picked</td><td>Full S&amp;P 500 (~500 filings)</td></tr>
+      <tr><td>Extraction</td><td>Hand-curated quotes</td><td>Claude NLP over EDGAR full-text</td></tr>
+      <tr><td>Scoring</td><td>Hand-assigned 0–3</td><td>Claude scoring + human review checkpoints</td></tr>
+      <tr><td>Trigger</td><td>Pre-built scenarios</td><td>Live GDELT event detection → auto-scenario</td></tr>
+      <tr><td>Visualization</td><td>NASA Worldview stills + drawn SVG vessel routes</td><td>AISStream.io vessel-density overlay + Sentinel-1 SAR</td></tr>
+      <tr><td>Output</td><td>Static HTML</td><td>Static HTML + email/Slack alerts</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">§ 08</span>Reproducibility</h2>
+  <p>Every excerpt in <code>data/companies.json</code> includes <code>cik</code>, <code>filing_url</code>, <code>filing_date</code>, the <code>keyword</code> that triggered extraction, and the verbatim <code>excerpt</code>. Every claim in Cascade is traceable back to a public SEC filing.</p>
+
+  <h2><span class="num">§ 09</span>Disclaimers</h2>
+  <ul>
+    <li><strong style="color:var(--text);font-weight:500;">Not investment advice.</strong> Cascade is a research/journalism tool, not a portfolio-construction signal.</li>
+    <li><strong style="color:var(--text);font-weight:500;">Data current as of 2026-05-13.</strong> Filings will update; this static snapshot will not.</li>
+    <li><strong style="color:var(--text);font-weight:500;">No warranty.</strong> Best-effort accuracy; users should always verify against the linked source.</li>
+  </ul>
+</article>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-disclaimer">
+      Cascade is a POC by Georg Chimion. Built with free public data and Claude. Code on GitHub.
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="https://georg.miami">georg.miami</a>
+    </div>
+  </div>
+  <div class="footer-stamp">
+    <span>CASCADE / v1.0 POC</span>
+    <span>DATA · 2026.05.13</span>
+    <span>SOURCE · SEC EDGAR + NASA WORLDVIEW</span>
+  </div>
+</footer>
+
+</body>
+</html>

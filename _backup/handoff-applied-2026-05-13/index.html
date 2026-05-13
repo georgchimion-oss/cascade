@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cascade — Supply Chain Exposure POC</title>
+<meta name="description" content="When the world breaks, whose supply chain breaks with it? Cascade maps maritime-chokepoint disruptions to ranked exposure across S&P-large-cap public companies using only free public data.">
+<meta property="og:title" content="Cascade — Supply Chain Exposure POC">
+<meta property="og:description" content="When the world breaks, whose supply chain breaks with it?">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-dot"></span>
+      Cascade
+      <span class="brand-meta">OPS · 2026.05.13</span>
+    </a>
+    <div class="nav-links">
+      <span class="live-pill">3 LIVE</span>
+      <a href="methodology.html">Methodology</a>
+      <a href="https://georg.miami" target="_blank" rel="noopener">georg.miami</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero" data-screen-label="01 Index Hero">
+  <!-- Animated background: stylized ocean grid + drifting vessel routes -->
+  <div class="hero-canvas" aria-hidden="true">
+    <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="hero-glow-1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(0,212,255,0.20)"/>
+          <stop offset="100%" stop-color="rgba(0,212,255,0)"/>
+        </radialGradient>
+        <radialGradient id="hero-glow-2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(255,58,92,0.18)"/>
+          <stop offset="100%" stop-color="rgba(255,58,92,0)"/>
+        </radialGradient>
+        <pattern id="hero-grid" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(60,90,140,0.18)" stroke-width="0.5"/>
+        </pattern>
+        <pattern id="hero-grid-fine" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(60,90,140,0.06)" stroke-width="0.3"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="1600" height="700" fill="url(#hero-grid-fine)"/>
+      <rect x="0" y="0" width="1600" height="700" fill="url(#hero-grid)"/>
+      <circle cx="280" cy="220" r="380" fill="url(#hero-glow-1)"/>
+      <circle cx="1320" cy="500" r="320" fill="url(#hero-glow-2)"/>
+
+      <!-- Latitude lines, equator highlight -->
+      <line x1="0" y1="350" x2="1600" y2="350" stroke="rgba(0,212,255,0.25)" stroke-width="0.6" stroke-dasharray="2 6"/>
+      <line x1="0" y1="200" x2="1600" y2="200" stroke="rgba(60,90,140,0.25)" stroke-width="0.5" stroke-dasharray="2 8"/>
+      <line x1="0" y1="500" x2="1600" y2="500" stroke="rgba(60,90,140,0.25)" stroke-width="0.5" stroke-dasharray="2 8"/>
+
+      <!-- Curved vessel routes: long-haul lines -->
+      <g opacity="0.85">
+        <path d="M 100 200 Q 400 80 800 240 T 1500 220" fill="none" stroke="rgba(0,212,255,0.55)" stroke-width="1.2" stroke-dasharray="3 7" class="hero-route"/>
+        <path d="M 200 540 Q 600 380 1100 480 T 1500 460" fill="none" stroke="rgba(0,212,255,0.35)" stroke-width="1" stroke-dasharray="3 8" class="hero-route hero-route-2"/>
+        <path d="M 50 380 Q 350 280 700 360 T 1450 380" fill="none" stroke="rgba(255,177,61,0.45)" stroke-width="1" stroke-dasharray="2 6" class="hero-route hero-route-3"/>
+      </g>
+
+      <!-- Reticle dots / waypoints -->
+      <g>
+        <circle cx="800" cy="240" r="3" fill="#00d4ff"/>
+        <circle cx="800" cy="240" r="3" fill="none" stroke="#00d4ff" stroke-width="0.6" opacity="0.5">
+          <animate attributeName="r" from="3" to="22" dur="2.6s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" from="0.6" to="0" dur="2.6s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="1100" cy="480" r="3" fill="#ff3a5c"/>
+        <circle cx="1100" cy="480" r="3" fill="none" stroke="#ff3a5c" stroke-width="0.6" opacity="0.5">
+          <animate attributeName="r" from="3" to="22" dur="2.6s" repeatCount="indefinite" begin="0.6s"/>
+          <animate attributeName="opacity" from="0.6" to="0" dur="2.6s" repeatCount="indefinite" begin="0.6s"/>
+        </circle>
+        <circle cx="700" cy="360" r="3" fill="#ffb13d"/>
+        <circle cx="700" cy="360" r="3" fill="none" stroke="#ffb13d" stroke-width="0.6" opacity="0.5">
+          <animate attributeName="r" from="3" to="22" dur="2.6s" repeatCount="indefinite" begin="1.2s"/>
+          <animate attributeName="opacity" from="0.6" to="0" dur="2.6s" repeatCount="indefinite" begin="1.2s"/>
+        </circle>
+      </g>
+
+      <style>
+        .hero-route { animation: dash 12s linear infinite; }
+        .hero-route-2 { animation-duration: 16s; animation-direction: reverse; }
+        .hero-route-3 { animation-duration: 14s; }
+        @keyframes dash { to { stroke-dashoffset: -300; } }
+      </style>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow-row">
+      <span class="eyebrow"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#00d4ff;box-shadow:0 0 8px #00d4ff;"></span>Public-data intelligence</span>
+      <span class="eyebrow" style="color:var(--text-4);">Cycle 2026.05.13 · v1 POC</span>
+    </div>
+    <h1>When the world breaks,<br><span class="accent">whose supply chain breaks</span> with it?</h1>
+    <p class="hero-sub">
+      Cascade maps maritime-chokepoint disruptions to ranked corporate exposure across US public companies. We read what they filed — SEC 10-Ks, UN Comtrade flows, Sentinel imagery — and stitch the answer together with zero dollars of paid intelligence data.
+    </p>
+
+    <div class="hero-readout">
+      <div class="readout-cell">
+        <span class="k">Active scenarios</span>
+        <span class="v">3<span class="unit">of 5 chokepoints</span></span>
+      </div>
+      <div class="readout-cell">
+        <span class="k">Companies indexed</span>
+        <span class="v">57<span class="unit">US public filers</span></span>
+      </div>
+      <div class="readout-cell">
+        <span class="k">SEC excerpts</span>
+        <span class="v">57<span class="unit">verbatim, deep-linked</span></span>
+      </div>
+      <div class="readout-cell">
+        <span class="k">Data sources</span>
+        <span class="v">9<span class="unit">free public APIs</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     CHOKEPOINTS MAP
+     ============================================================ -->
+<section class="section" data-screen-label="01 Index">
+  <div class="section-header">
+    <div>
+      <span class="tag-label">Theater · global · real-time</span>
+      <h2 style="margin-top: 14px;">Maritime chokepoints</h2>
+    </div>
+    <span class="tag-label" style="align-self:end;">Click an active region</span>
+  </div>
+
+  <div class="map-wrap">
+    <div class="map-corner tl"></div><div class="map-corner tr"></div>
+    <div class="map-corner bl"></div><div class="map-corner br"></div>
+    <div class="map-readout">
+      <span>3 modeled</span>
+      <span class="ro-inactive">3 tracked</span>
+      <span>57 filers</span>
+    </div>
+
+    <div class="map-frame">
+      <img class="world-night" src="assets/sat/world-night.jpg" alt="" aria-hidden="true">
+      <svg class="world-map" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="World map showing 6 maritime chokepoints">
+        <!-- Subtle graticule overlay -->
+        <g class="graticule">
+          <line x1="100" y1="0" x2="100" y2="500"/>
+          <line x1="200" y1="0" x2="200" y2="500"/>
+          <line x1="300" y1="0" x2="300" y2="500"/>
+          <line x1="400" y1="0" x2="400" y2="500"/>
+          <line x1="500" y1="0" x2="500" y2="500" stroke-dasharray="4 3"/>
+          <line x1="600" y1="0" x2="600" y2="500"/>
+          <line x1="700" y1="0" x2="700" y2="500"/>
+          <line x1="800" y1="0" x2="800" y2="500"/>
+          <line x1="900" y1="0" x2="900" y2="500"/>
+          <line x1="0" y1="83" x2="1000" y2="83"/>
+          <line x1="0" y1="167" x2="1000" y2="167"/>
+          <line x1="0" y1="333" x2="1000" y2="333"/>
+          <line x1="0" y1="417" x2="1000" y2="417"/>
+        </g>
+        <line class="equator" x1="0" y1="250" x2="1000" y2="250"/>
+
+        <!-- ===================== CHOKEPOINTS ===================== -->
+        <!-- Hormuz: 26.5N 56.5E → 657, 176 -->
+        <g class="chk chk-high" data-id="hormuz" onclick="location.href='scenario.html?id=hormuz'">
+          <circle class="chk-ring1" cx="657" cy="176" r="6"/>
+          <circle class="chk-ring2" cx="657" cy="176" r="6"/>
+          <circle class="chk-dot" cx="657" cy="176" r="4.5"/>
+          <path class="chk-bracket" d="M 642 161 L 642 156 L 647 156 M 667 156 L 672 156 L 672 161 M 642 191 L 642 196 L 647 196 M 667 196 L 672 196 L 672 191"/>
+          <text class="chk-label" x="680" y="172">Hormuz</text>
+          <text class="chk-label coord" x="680" y="184">26.5°N 56.5°E · HIGH</text>
+        </g>
+
+        <!-- Suez: 30N 32.5E → 590, 167 -->
+        <g class="chk chk-high" data-id="suez" onclick="location.href='scenario.html?id=suez'">
+          <circle class="chk-ring1" cx="590" cy="167" r="6"/>
+          <circle class="chk-ring2" cx="590" cy="167" r="6"/>
+          <circle class="chk-dot" cx="590" cy="167" r="4.5"/>
+          <path class="chk-bracket" d="M 575 152 L 575 147 L 580 147 M 600 147 L 605 147 L 605 152 M 575 182 L 575 187 L 580 187 M 600 187 L 605 187 L 605 182"/>
+          <text class="chk-label" text-anchor="end" x="565" y="163">Suez</text>
+          <text class="chk-label coord" text-anchor="end" x="565" y="175">30.0°N 32.5°E · HIGH</text>
+        </g>
+
+        <!-- Bab-el-Mandeb: 13N 43E → 619, 214 — inactive -->
+        <g class="chk chk-inactive">
+          <circle class="chk-dot" cx="619" cy="214" r="3"/>
+          <text class="chk-label" x="628" y="218">Bab-el-Mandeb</text>
+        </g>
+
+        <!-- Taiwan: 24N 121E → 836, 183 -->
+        <g class="chk chk-extreme" data-id="taiwan" onclick="location.href='scenario.html?id=taiwan'">
+          <circle class="chk-ring1" cx="836" cy="183" r="6"/>
+          <circle class="chk-ring2" cx="836" cy="183" r="6"/>
+          <circle class="chk-dot" cx="836" cy="183" r="4.5"/>
+          <path class="chk-bracket" d="M 821 168 L 821 163 L 826 163 M 846 163 L 851 163 L 851 168 M 821 198 L 821 203 L 826 203 M 846 203 L 851 203 L 851 198"/>
+          <text class="chk-label" x="858" y="179">Taiwan Strait</text>
+          <text class="chk-label coord" x="858" y="191">24.5°N 120.0°E · EXTREME</text>
+        </g>
+
+        <!-- Malacca: 3N 100E → 778, 242 — inactive -->
+        <g class="chk chk-inactive">
+          <circle class="chk-dot" cx="778" cy="242" r="3"/>
+          <text class="chk-label" x="788" y="246">Malacca</text>
+        </g>
+
+        <!-- Panama: 9N -80W → 278, 225 — inactive -->
+        <g class="chk chk-inactive">
+          <circle class="chk-dot" cx="278" cy="225" r="3"/>
+          <text class="chk-label" x="288" y="229">Panama</text>
+        </g>
+
+        <!-- Connecting trade arcs between active chokepoints (subtle) -->
+        <path d="M 590 167 Q 600 180 619 214" stroke="rgba(0,212,255,0.25)" stroke-width="0.6" stroke-dasharray="2 3" fill="none"/>
+        <path d="M 619 214 Q 700 240 778 242" stroke="rgba(0,212,255,0.20)" stroke-width="0.5" stroke-dasharray="2 4" fill="none"/>
+        <path d="M 657 176 Q 720 200 778 242" stroke="rgba(0,212,255,0.20)" stroke-width="0.5" stroke-dasharray="2 4" fill="none"/>
+        <path d="M 778 242 Q 810 215 836 183" stroke="rgba(0,212,255,0.30)" stroke-width="0.7" stroke-dasharray="2 3" fill="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SCENARIOS
+     ============================================================ -->
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="tag-label">Dossier index · v1 modeled</span>
+      <h2 style="margin-top: 14px;">Active scenarios</h2>
+    </div>
+    <span class="tag-label" style="align-self:end;">Tap a chokepoint to open</span>
+  </div>
+  <div class="scenarios-grid" id="scenarioGrid"></div>
+</section>
+
+<!-- ============================================================
+     PULL QUOTE
+     ============================================================ -->
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="tag-label">Source · SEC 10-K excerpt</span>
+      <h2 style="margin-top: 14px;">What the filings actually say</h2>
+    </div>
+  </div>
+  <div class="insight-quote">
+    <blockquote>
+      The Russia-Ukraine war, the Israel-Palestine conflict, the political activity in Venezuela, Houthi-related disruptions in the Red Sea, and tensions involving Iran and the Strait of Hormuz have all continued to disrupt global trade patterns, increase crude oil price volatility, and, at times, increase freight costs and delivery times.
+    </blockquote>
+    <div class="insight-quote-meta">
+      <span style="font-family:var(--mono);font-size:0.66rem;color:var(--text-4);letter-spacing:0.14em;text-transform:uppercase;">Filing</span>
+      <span class="src">Par Pacific Holdings</span>
+      <span>NYSE: PARR · CIK 0000821483</span>
+      <span>FY2025 10-K · filed 2026-02-25</span>
+      <span>Item 1A — Risk Factors</span>
+      <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm" target="_blank" rel="noopener">View on SEC.gov ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS
+     ============================================================ -->
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="tag-label">Pipeline · v1 hand-curated</span>
+      <h2 style="margin-top: 14px;">How Cascade works</h2>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">STEP / 01</div>
+      <h4>EDGAR full-text search</h4>
+      <p>Find every 10-K from 2024-onward that mentions the scenario keyword ("Strait of Hormuz", "Red Sea", "Taiwan + single source") via <code>efts.sec.gov</code>.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">STEP / 02</div>
+      <h4>Verbatim extraction</h4>
+      <p>Pull the actual filing from SEC.gov, locate the sentence containing the keyword, capture the surrounding paragraph as quoted evidence.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">STEP / 03</div>
+      <h4>Tri-axis scoring</h4>
+      <p>Score 0–3 on geographic exposure, commodity exposure, and concentration/single-source risk. Composite 0–9 with explicit/implicit/inferred confidence tier.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VISIBILITY PANELS
+     ============================================================ -->
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="tag-label">Honest limits</span>
+      <h2 style="margin-top: 14px;">What Cascade can and cannot see</h2>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="compare-panel yes">
+      <h3><span class="glyph">+</span>Visible to Cascade</h3>
+      <ul>
+        <li>Public US 10-K and 10-Q risk-factor disclosures</li>
+        <li>Tier-1 supplier concentration disclosed in filings</li>
+        <li>Geographic and commodity exposure language</li>
+        <li>Corporate subsidiary trees (Exhibit 21)</li>
+        <li>Historical AIS vessel positions</li>
+        <li>Country-level bilateral trade via UN Comtrade</li>
+      </ul>
+    </div>
+    <div class="compare-panel no">
+      <h3><span class="glyph">−</span>Hidden from Cascade</h3>
+      <ul>
+        <li>Tier-2 and tier-3 suppliers (Sayari / Panjiva territory)</li>
+        <li>Private US and foreign companies</li>
+        <li>China customs at the granular level</li>
+        <li>Real-time cargo manifests / bills of lading</li>
+        <li>Air, truck, rail manifests (not public records)</li>
+        <li>Anything a company chose not to disclose under principles-based Reg S-K</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-disclaimer">
+      Built as a POC. Data current as of <strong>2026-05-13</strong>. <strong>Not investment advice.</strong>
+      Every excerpt is traceable to a real SEC filing on EDGAR — verify before quoting.
+    </div>
+    <div class="footer-links">
+      <a href="methodology.html">Methodology</a>
+      <a href="https://georg.miami">georg.miami</a>
+    </div>
+  </div>
+  <div class="footer-stamp">
+    <span>CASCADE / v1.0 POC</span>
+    <span>STATIC HTML · NO BACKEND</span>
+    <span>BUILT WITH FREE PUBLIC DATA + CLAUDE</span>
+  </div>
+</footer>
+
+<script>
+// Load scenarios
+fetch('data/scenarios.json')
+  .then(r => r.json())
+  .then(data => {
+    const grid = document.getElementById('scenarioGrid');
+
+    // Hero imagery — local NASA Worldview satellite snapshots (MODIS / Blue Marble)
+    const thumbs = {
+      hormuz: {
+        img: 'assets/sat/hormuz.jpg',
+        coords: '26.5°N 56.2°E',
+        bearing: '180° — Persian Gulf'
+      },
+      suez: {
+        img: 'assets/sat/suez.jpg',
+        coords: '30.0°N 32.5°E',
+        bearing: '270° — Red Sea / Egypt'
+      },
+      taiwan: {
+        img: 'assets/sat/taiwan.jpg',
+        coords: '24.5°N 120.0°E',
+        bearing: '090° — East Asia'
+      }
+    };
+
+    Object.values(data).forEach(s => {
+      const t = thumbs[s.id] || {};
+      const card = document.createElement('a');
+      card.href = `scenario.html?id=${s.id}`;
+      card.className = 'scenario-card';
+      card.dataset.sev = s.severity;
+      card.dataset.screenLabel = `Scenario card · ${s.id}`;
+      card.innerHTML = `
+        <div class="scenario-thumb">
+          ${t.img ? `<img src="${t.img}" alt="" loading="lazy" onerror="this.style.display='none'">` : ''}
+          <svg class="scenario-thumb-svg" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- atmospheric scan grid overlay -->
+            <defs>
+              <pattern id="thumb-grid-${s.id}" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(0,212,255,0.10)" stroke-width="0.4"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="400" height="225" fill="url(#thumb-grid-${s.id})"/>
+            <!-- Target reticle on chokepoint -->
+            <g transform="translate(280 90)">
+              <circle r="22" fill="none" stroke="${s.severity === 'extreme' ? '#ff3a5c' : '#ffb13d'}" stroke-width="0.8" opacity="0.55"/>
+              <circle r="22" fill="none" stroke="${s.severity === 'extreme' ? '#ff3a5c' : '#ffb13d'}" stroke-width="0.8" opacity="0.5">
+                <animate attributeName="r" from="14" to="38" dur="2.4s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" from="0.6" to="0" dur="2.4s" repeatCount="indefinite"/>
+              </circle>
+              <circle r="3" fill="${s.severity === 'extreme' ? '#ff3a5c' : '#ffb13d'}"/>
+              <line x1="-32" y1="0" x2="-26" y2="0" stroke="${s.severity === 'extreme' ? '#ff3a5c' : '#ffb13d'}" stroke-width="1"/>
+              <line x1="26" y1="0" x2="32" y2="0" stroke="${s.severity === 'extreme' ? '#ff3a5c' : '#ffb13d'}" stroke-width="1"/>
+              <line x1="0" y1="-32" x2="0" y2="-26" stroke="${s.severity === 'extreme' ? '#ff3a5c' : '#ffb13d'}" stroke-width="1"/>
+              <line x1="0" y1="26" x2="0" y2="32" stroke="${s.severity === 'extreme' ? '#ff3a5c' : '#ffb13d'}" stroke-width="1"/>
+            </g>
+            <!-- corner brackets -->
+            <path d="M 12 12 L 12 22 M 12 12 L 22 12" stroke="rgba(231,236,245,0.4)" stroke-width="0.8" fill="none"/>
+            <path d="M 388 12 L 388 22 M 388 12 L 378 12" stroke="rgba(231,236,245,0.4)" stroke-width="0.8" fill="none"/>
+            <path d="M 12 213 L 12 203 M 12 213 L 22 213" stroke="rgba(231,236,245,0.4)" stroke-width="0.8" fill="none"/>
+            <path d="M 388 213 L 388 203 M 388 213 L 378 213" stroke="rgba(231,236,245,0.4)" stroke-width="0.8" fill="none"/>
+          </svg>
+          <div class="scenario-meta-overlay">
+            <span>${t.coords || ''}</span>
+            <span class="scenario-coords">${t.bearing || s.region}</span>
+          </div>
+        </div>
+        <div class="scenario-body">
+          <span class="severity-pill" data-sev="${s.severity}">${s.severity}</span>
+          <h3>${s.name}</h3>
+          <div class="region">${s.region}</div>
+          <div class="commodity-chips">
+            ${s.commodities.map(c => `<span class="chip">${c}</span>`).join('')}
+          </div>
+          <div class="scenario-stat">${s.chokepoint_stat}</div>
+        </div>
+        <div class="scenario-card-foot">
+          <div class="scenario-companies"><strong>${s.companies.length}</strong> companies tracked</div>
+          <div class="arrow-cell">Open dossier →</div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+</script>
+
+</body>
+</html>

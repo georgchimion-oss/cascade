@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scenario — Cascade</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-dot"></span>
+      Cascade
+      <span class="brand-meta">OPS · 2026.05.13</span>
+    </a>
+    <div class="nav-links">
+      <a href="methodology.html">Methodology</a>
+      <a href="https://georg.miami" target="_blank" rel="noopener">georg.miami</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content" data-screen-label="02 Scenario">
+
+  <!-- Pre-hero strip with back link -->
+  <div class="scenario-prebar">
+    <div class="scenario-prebar-inner">
+      <a href="index.html" class="back-link">◂ All scenarios</a>
+      <span class="tag-label" id="theaterCode">Theater · loading</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SATELLITE STAGE
+       ============================================================ -->
+  <section class="scenario-hero">
+    <div class="satellite-stage" id="satStage">
+      <img class="sat-bg" id="satBg" src="" alt="" aria-hidden="true">
+      <div class="satellite-overlay" id="satOverlay" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Title bar (post-stage, integrated) -->
+  <section class="scenario-titlebar">
+    <div class="scenario-titlebar-inner" id="scenarioHeader"></div>
+  </section>
+
+  <!-- ============================================================
+       CONTEXT
+       ============================================================ -->
+  <div class="scenario-context-wrap">
+    <div class="scenario-context" id="scenarioContext"></div>
+  </div>
+
+  <!-- ============================================================
+       EXPOSURE TABLE
+       ============================================================ -->
+  <div class="exposure-wrap">
+    <div class="exposure-toolbar">
+      <div class="left">
+        <h2>Exposure ranking</h2>
+        <span class="count" id="exposureCount">— companies</span>
+      </div>
+      <span class="tag-label">Tap any row for the 10-K excerpt</span>
+    </div>
+
+    <details class="collapse">
+      <summary>How to read this table</summary>
+      <div class="collapse-body">
+        <p style="margin-bottom:14px;"><strong style="color:var(--text);font-weight:500;">Rows are grouped by impact type</strong> — top of the list is whose supply chain is most directly affected:</p>
+        <div style="display:grid;gap:10px;margin-bottom:18px;">
+          <div style="display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;">
+            <span class="impact-tag" data-impact="SUPPLY_CHAIN">Supply chain</span>
+            <span>Their inputs depend on what flows through the chokepoint (refiners' crude, retailers' Asia freight, chip-buyers' Taiwan wafers).</span>
+          </div>
+          <div style="display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;">
+            <span class="impact-tag" data-impact="LOGISTICS">Logistics operator</span>
+            <span>They operate ON the chokepoint (tanker companies, freight brokers).</span>
+          </div>
+          <div style="display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;">
+            <span class="impact-tag" data-impact="REGIONAL_OPS">Regional operator</span>
+            <span>Their own assets/operations are in the affected region (oil majors with Mid East production, defense contractors selling to Taiwan).</span>
+          </div>
+          <div style="display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;">
+            <span class="impact-tag" data-impact="MARKET_DEP">Sells into region</span>
+            <span>Demand-side exposure (equipment makers selling INTO Taiwan fabs).</span>
+          </div>
+        </div>
+
+        <p style="margin-bottom:10px;"><strong style="color:var(--text);font-weight:500;">Scoring</strong> — each company gets three scores from 0 to 3, summed into a composite (0–9). The composite cell heats up: cyan → amber → crimson as exposure grows.</p>
+        <div class="score-explainer">
+          <div class="axis"><div class="axis-name">GEOGRAPHIC</div><div class="score">0–3</div><div>Does the 10-K name the affected region in Item 1A (Risk Factors) or Item 7 (MD&A)?</div></div>
+          <div class="axis"><div class="axis-name">COMMODITY</div><div class="score">0–3</div><div>Does the company depend on a commodity that transits the chokepoint?</div></div>
+          <div class="axis"><div class="axis-name">CONCENTRATION</div><div class="score">0–3</div><div>Disclosed single-source supplier risk or supplier-region concentration?</div></div>
+        </div>
+        <p style="margin-top:14px;"><strong style="color:var(--text);font-weight:500;">Confidence:</strong> <span class="confidence-tag" data-conf="explicit">Explicit</span> the filing names the region. <span class="confidence-tag" data-conf="implicit">Implicit</span> the filing describes the dependency without naming the chokepoint. <span class="confidence-tag" data-conf="inferred">Inferred</span> relies on industry context.</p>
+      </div>
+    </details>
+
+    <div class="exposure-table-wrap">
+      <table class="exposure-table">
+        <thead>
+          <tr>
+            <th style="width: 38px;">#</th>
+            <th>Ticker</th>
+            <th>Company</th>
+            <th>Impact type</th>
+            <th class="hide-mobile">Sector</th>
+            <th class="center" title="Geographic exposure">G</th>
+            <th class="center" title="Commodity exposure">C</th>
+            <th class="center" title="Concentration / single-source">S</th>
+            <th class="center">Score</th>
+            <th class="hide-mobile">Confidence</th>
+            <th style="width: 28px;"></th>
+          </tr>
+        </thead>
+        <tbody id="exposureRows"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-disclaimer">
+      Every excerpt is verbatim from a real SEC 10-K filing on EDGAR. Click any row to see the quote and a deep link to the source. <strong>Not investment advice.</strong>
+    </div>
+    <div class="footer-links">
+      <a href="methodology.html">Methodology</a>
+      <a href="https://georg.miami">georg.miami</a>
+    </div>
+  </div>
+  <div class="footer-stamp">
+    <span>CASCADE / v1.0 POC</span>
+    <span>DATA · 2026.05.13</span>
+    <span>SOURCE · SEC EDGAR + NASA WORLDVIEW</span>
+  </div>
+</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const id = params.get('id') || 'hormuz';
+
+// THEATER configs — overlay SVG positions calibrated to local NASA imagery (2400x900 → viewBox 1600x600, 8:3 aspect)
+const theaters = {
+  hormuz: {
+    img: 'assets/sat/hormuz.jpg',
+    code: 'OPS-26N-056E · MODIS TERRA · 2024-06-01',
+    sevColor: '#ffb13d',
+    overlay: `
+      <svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="haze-hormuz" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,177,61,0.25)"/>
+            <stop offset="100%" stop-color="rgba(255,177,61,0)"/>
+          </radialGradient>
+        </defs>
+        <circle cx="1000" cy="360" r="280" fill="url(#haze-hormuz)"/>
+
+        <!-- Vessel routes through Persian Gulf into Hormuz -->
+        <!-- Inbound from Indian Ocean -->
+        <path class="route amber" d="M 1600 480 Q 1450 440 1300 420 Q 1150 400 1050 380 Q 1010 365 990 355"/>
+        <!-- Outbound from Gulf -->
+        <path class="route amber" d="M 200 320 Q 400 340 600 360 Q 800 380 950 380 Q 990 380 1020 370 Q 1100 340 1250 320 Q 1400 300 1600 280"/>
+        <!-- Persian Gulf loaders -->
+        <path class="route signal" d="M 100 280 Q 250 290 400 300 Q 550 320 700 340"/>
+        <path class="route signal" d="M 200 230 Q 350 230 500 250 Q 650 280 800 320"/>
+        <!-- Bypass arc (Strait of Hormuz closed scenario) -->
+        <path class="route dim" d="M 100 540 Q 400 580 800 540 Q 1100 510 1400 530 Q 1500 540 1600 540"/>
+
+        <!-- Vessel triangles -->
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(450 305) rotate(-20)"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(720 350) rotate(-15)"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(1100 365) rotate(-25)"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(1320 410) rotate(160)"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(300 250) rotate(180)"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(900 380) rotate(190)"/>
+
+        <!-- Strait of Hormuz TARGET reticle -->
+        <g transform="translate(1020 380)">
+          <circle r="22" class="target amber"/>
+          <circle r="44" class="target amber" opacity="0.55"/>
+          <circle r="78" class="target amber" opacity="0.22"/>
+          <circle r="22" class="target amber target-pulse"/>
+          <line x1="-90" y1="0" x2="-32" y2="0" stroke="#ffb13d" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="32" y1="0" x2="90" y2="0" stroke="#ffb13d" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="0" y1="-90" x2="0" y2="-32" stroke="#ffb13d" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="0" y1="32" x2="0" y2="90" stroke="#ffb13d" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="-180" y="-50" font-family="JetBrains Mono, monospace" font-size="11" fill="#ffb13d" letter-spacing="0.18em" font-weight="600">▸ STRAIT OF HORMUZ</text>
+          <text x="-180" y="-34" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(231,236,245,0.8)" letter-spacing="0.12em">26.5°N · 56.2°E · 21NM WIDE</text>
+        </g>
+
+        <!-- Labels for context -->
+        <text x="280" y="180" font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(255,177,61,0.85)" letter-spacing="0.18em">IRAN</text>
+        <line x1="280" y1="190" x2="280" y2="220" stroke="rgba(255,177,61,0.5)" stroke-width="0.6" stroke-dasharray="2 2"/>
+        <text x="900" y="540" font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(231,236,245,0.7)" letter-spacing="0.18em">U.A.E.</text>
+
+        <!-- Corner brackets -->
+        <path d="M 30 30 L 30 56 M 30 30 L 56 30" stroke="rgba(0,212,255,0.5)" stroke-width="1.2" fill="none"/>
+        <path d="M 1570 30 L 1570 56 M 1570 30 L 1544 30" stroke="rgba(0,212,255,0.5)" stroke-width="1.2" fill="none"/>
+        <path d="M 30 570 L 30 544 M 30 570 L 56 570" stroke="rgba(0,212,255,0.5)" stroke-width="1.2" fill="none"/>
+        <path d="M 1570 570 L 1570 544 M 1570 570 L 1544 570" stroke="rgba(0,212,255,0.5)" stroke-width="1.2" fill="none"/>
+
+        <!-- Telemetry block top-right -->
+        <g transform="translate(1300 40)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.1em">
+          <rect x="-12" y="-14" width="282" height="64" fill="rgba(5,8,16,0.7)" stroke="rgba(60,90,140,0.5)" stroke-width="0.6"/>
+          <text x="0" y="2" fill="rgba(231,236,245,0.85)">FRAME · MODIS TERRA L1B</text>
+          <text x="0" y="18" fill="rgba(122,138,174,0.85)">PASS · 2024-06-01 06:42Z</text>
+          <text x="0" y="34" fill="rgba(122,138,174,0.85)">RES · 250M / TRUE COLOR</text>
+          <text x="0" y="50" fill="#ffb13d">▸ STATUS · ACTIVE</text>
+        </g>
+        <!-- Compass / scale -->
+        <g transform="translate(60 510)" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(231,236,245,0.7)">
+          <line x1="0" y1="0" x2="60" y2="0" stroke="rgba(231,236,245,0.6)" stroke-width="0.8"/>
+          <line x1="0" y1="-3" x2="0" y2="3" stroke="rgba(231,236,245,0.6)" stroke-width="0.8"/>
+          <line x1="30" y1="-3" x2="30" y2="3" stroke="rgba(231,236,245,0.6)" stroke-width="0.8"/>
+          <line x1="60" y1="-3" x2="60" y2="3" stroke="rgba(231,236,245,0.6)" stroke-width="0.8"/>
+          <text x="0" y="-8" letter-spacing="0.08em">0</text>
+          <text x="30" y="-8" letter-spacing="0.08em">100KM</text>
+          <text x="56" y="-8" letter-spacing="0.08em">200KM</text>
+        </g>
+      </svg>`
+  },
+  suez: {
+    img: 'assets/sat/suez.jpg',
+    code: 'OPS-30N-032E · MODIS TERRA · 2024-06-01',
+    sevColor: '#ffb13d',
+    overlay: `
+      <svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="haze-suez" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,177,61,0.25)"/>
+            <stop offset="100%" stop-color="rgba(255,177,61,0)"/>
+          </radialGradient>
+        </defs>
+        <circle cx="660" cy="280" r="260" fill="url(#haze-suez)"/>
+
+        <!-- Suez Canal corridor highlighted (vertical line at ~x=660) -->
+        <line x1="660" y1="220" x2="700" y2="450" stroke="rgba(255,177,61,0.9)" stroke-width="2" stroke-dasharray="2 3"/>
+
+        <!-- Routes -->
+        <!-- Mediterranean → Canal -->
+        <path class="route amber" d="M 0 120 Q 200 130 400 160 Q 540 190 640 220"/>
+        <path class="route amber" d="M 200 60 Q 400 80 580 140 Q 640 180 660 220"/>
+        <!-- Canal exit → Red Sea south -->
+        <path class="route amber" d="M 700 450 Q 800 490 950 520 Q 1100 540 1300 550 Q 1450 555 1600 560"/>
+        <!-- Cape-of-Good-Hope reroute (long) -->
+        <path class="route crimson" d="M 1400 540 Q 1100 580 800 540 Q 500 500 200 540 Q 80 555 0 555"/>
+        <!-- Asia-Europe surface trade lane -->
+        <path class="route signal" d="M 0 320 Q 200 290 380 270 Q 540 250 640 240"/>
+        <path class="route signal" d="M 700 440 Q 900 460 1200 480 Q 1400 490 1600 480"/>
+
+        <!-- Vessels in queue -->
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(440 165) rotate(20)"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(670 240) rotate(105)"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(680 340) rotate(105)"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(690 420) rotate(105)"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(900 510) rotate(15)"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(600 555) rotate(190)" fill="#ff3a5c"/>
+
+        <!-- TARGET reticle on canal -->
+        <g transform="translate(680 320)">
+          <circle r="20" class="target amber"/>
+          <circle r="40" class="target amber" opacity="0.55"/>
+          <circle r="72" class="target amber" opacity="0.22"/>
+          <circle r="20" class="target amber target-pulse"/>
+          <line x1="-90" y1="0" x2="-30" y2="0" stroke="#ffb13d" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="30" y1="0" x2="90" y2="0" stroke="#ffb13d" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="0" y1="-90" x2="0" y2="-30" stroke="#ffb13d" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="0" y1="30" x2="0" y2="90" stroke="#ffb13d" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="110" y="-30" font-family="JetBrains Mono, monospace" font-size="11" fill="#ffb13d" letter-spacing="0.18em" font-weight="600">▸ SUEZ CANAL</text>
+          <text x="110" y="-14" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(231,236,245,0.8)" letter-spacing="0.12em">30.0°N · 32.5°E · 193KM LONG</text>
+        </g>
+
+        <!-- Cape reroute label -->
+        <text x="200" y="580" font-family="JetBrains Mono, monospace" font-size="10" fill="#ff3a5c" letter-spacing="0.15em" font-weight="600">▸ CAPE OF GOOD HOPE REROUTE · +10–14D · +€1.2M/VOYAGE</text>
+
+        <!-- Context labels -->
+        <text x="350" y="100" font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(231,236,245,0.7)" letter-spacing="0.18em">MEDITERRANEAN</text>
+        <text x="1320" y="500" font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(231,236,245,0.7)" letter-spacing="0.18em">RED SEA</text>
+
+        <!-- Corners + telemetry -->
+        <path d="M 30 30 L 30 56 M 30 30 L 56 30" stroke="rgba(0,212,255,0.5)" stroke-width="1.2" fill="none"/>
+        <path d="M 1570 30 L 1570 56 M 1570 30 L 1544 30" stroke="rgba(0,212,255,0.5)" stroke-width="1.2" fill="none"/>
+        <path d="M 30 570 L 30 544 M 30 570 L 56 570" stroke="rgba(0,212,255,0.5)" stroke-width="1.2" fill="none"/>
+        <path d="M 1570 570 L 1570 544 M 1570 570 L 1544 570" stroke="rgba(0,212,255,0.5)" stroke-width="1.2" fill="none"/>
+
+        <g transform="translate(1300 40)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.1em">
+          <rect x="-12" y="-14" width="282" height="64" fill="rgba(5,8,16,0.7)" stroke="rgba(60,90,140,0.5)" stroke-width="0.6"/>
+          <text x="0" y="2" fill="rgba(231,236,245,0.85)">FRAME · MODIS TERRA L1B</text>
+          <text x="0" y="18" fill="rgba(122,138,174,0.85)">PASS · 2024-06-01 09:15Z</text>
+          <text x="0" y="34" fill="rgba(122,138,174,0.85)">RES · 250M / TRUE COLOR</text>
+          <text x="0" y="50" fill="#ffb13d">▸ STATUS · ACTIVE</text>
+        </g>
+      </svg>`
+  },
+  taiwan: {
+    img: 'assets/sat/taiwan.jpg',
+    code: 'OPS-24N-120E · BLUE MARBLE SR · 2004',
+    sevColor: '#ff3a5c',
+    overlay: `
+      <svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="haze-tw" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,58,92,0.30)"/>
+            <stop offset="100%" stop-color="rgba(255,58,92,0)"/>
+          </radialGradient>
+        </defs>
+        <circle cx="870" cy="320" r="340" fill="url(#haze-tw)"/>
+
+        <!-- Blockade lines across Taiwan Strait (between mainland left and island center-right) -->
+        <line x1="540" y1="200" x2="780" y2="240" stroke="#ff3a5c" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.7"/>
+        <line x1="500" y1="280" x2="780" y2="320" stroke="#ff3a5c" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.7"/>
+        <line x1="460" y1="360" x2="780" y2="400" stroke="#ff3a5c" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.7"/>
+        <line x1="420" y1="440" x2="780" y2="480" stroke="#ff3a5c" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.7"/>
+
+        <!-- Vessel routes — semiconductor / ICT export lanes -->
+        <!-- TSMC → US west coast lane -->
+        <path class="route crimson" d="M 900 300 Q 1100 280 1300 260 Q 1450 240 1600 220"/>
+        <!-- TSMC → SE Asia lane (rerouted south) -->
+        <path class="route crimson" d="M 900 420 Q 1100 480 1300 520 Q 1450 540 1600 545"/>
+        <!-- Inbound silicon precursors -->
+        <path class="route signal" d="M 0 280 Q 200 250 380 240"/>
+        <!-- Open Pacific traffic -->
+        <path class="route dim" d="M 1000 100 Q 1200 80 1400 90 Q 1500 100 1600 110"/>
+        <path class="route dim" d="M 1100 560 Q 1300 570 1500 565 Q 1580 560 1600 560"/>
+
+        <!-- Vessels -->
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(1180 270) rotate(15)" fill="#ff3a5c"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(1400 520) rotate(15)" fill="#ff3a5c"/>
+        <polygon class="vessel" points="0,-5 8,5 -8,5" transform="translate(250 260) rotate(-20)"/>
+
+        <!-- TARGET reticle on Taiwan island -->
+        <g transform="translate(860 380)">
+          <circle r="34" class="target crimson"/>
+          <circle r="64" class="target crimson" opacity="0.55"/>
+          <circle r="110" class="target crimson" opacity="0.22"/>
+          <circle r="34" class="target crimson target-pulse"/>
+          <line x1="-130" y1="0" x2="-44" y2="0" stroke="#ff3a5c" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="44" y1="0" x2="130" y2="0" stroke="#ff3a5c" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="0" y1="-130" x2="0" y2="-44" stroke="#ff3a5c" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="0" y1="44" x2="0" y2="130" stroke="#ff3a5c" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="-200" y="-150" font-family="JetBrains Mono, monospace" font-size="11" fill="#ff3a5c" letter-spacing="0.18em" font-weight="600">▸ TAIWAN STRAIT</text>
+          <text x="-200" y="-134" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(231,236,245,0.8)" letter-spacing="0.12em">24.5°N · 120.0°E · 180KM WIDE</text>
+        </g>
+
+        <!-- Context labels -->
+        <text x="200" y="150" font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(255,58,92,0.9)" letter-spacing="0.18em" font-weight="600">PRC MAINLAND</text>
+        <text x="1100" y="500" font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(231,236,245,0.7)" letter-spacing="0.18em">PHILIPPINE SEA</text>
+
+        <!-- BLOCKADE warning -->
+        <text x="540" y="540" font-family="JetBrains Mono, monospace" font-size="10" fill="#ff3a5c" letter-spacing="0.15em" font-weight="600">▸ NAVAL EXCLUSION ZONE · 180NM RADIUS</text>
+
+        <!-- Corner brackets (crimson) + telemetry -->
+        <path d="M 30 30 L 30 56 M 30 30 L 56 30" stroke="rgba(255,58,92,0.6)" stroke-width="1.2" fill="none"/>
+        <path d="M 1570 30 L 1570 56 M 1570 30 L 1544 30" stroke="rgba(255,58,92,0.6)" stroke-width="1.2" fill="none"/>
+        <path d="M 30 570 L 30 544 M 30 570 L 56 570" stroke="rgba(255,58,92,0.6)" stroke-width="1.2" fill="none"/>
+        <path d="M 1570 570 L 1570 544 M 1570 570 L 1544 570" stroke="rgba(255,58,92,0.6)" stroke-width="1.2" fill="none"/>
+
+        <g transform="translate(1300 40)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.1em">
+          <rect x="-12" y="-14" width="282" height="64" fill="rgba(5,8,16,0.7)" stroke="rgba(255,58,92,0.4)" stroke-width="0.6"/>
+          <text x="0" y="2" fill="rgba(231,236,245,0.85)">FRAME · BLUE MARBLE SR</text>
+          <text x="0" y="18" fill="rgba(122,138,174,0.85)">PASS · COMPOSITE / SHADED RELIEF</text>
+          <text x="0" y="34" fill="rgba(122,138,174,0.85)">RES · 500M / BATHYMETRY</text>
+          <text x="0" y="50" fill="#ff3a5c">▸ STATUS · ESCALATING</text>
+        </g>
+      </svg>`
+  }
+};
+
+Promise.all([
+  fetch('data/scenarios.json').then(r => r.json()),
+  fetch('data/companies.json').then(r => r.json()),
+  fetch('data/exposure-matrix.json').then(r => r.json()),
+]).then(([scenarios, companies, matrix]) => {
+  const s = scenarios[id];
+  const t = theaters[id] || theaters.hormuz;
+  if (!s) {
+    document.getElementById('content').innerHTML = '<div class="exposure-wrap"><h2>Scenario not found</h2><p>Try one of: hormuz, suez, taiwan.</p></div>';
+    return;
+  }
+  document.title = `${s.name} — Cascade`;
+
+  // Satellite hero
+  document.getElementById('satBg').src = t.img;
+  document.getElementById('satOverlay').innerHTML = t.overlay;
+  document.getElementById('theaterCode').textContent = `Theater · ${t.code}`;
+  document.getElementById('satStage').dataset.sev = s.severity;
+
+  // Title bar
+  document.getElementById('scenarioHeader').innerHTML = `
+    <div class="scenario-titlebar-left">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+        <span class="severity-pill" data-sev="${s.severity}">Severity · ${s.severity}</span>
+        <span class="tag-label" style="border:none;padding:0;">${s.region}</span>
+      </div>
+      <h1>${s.name}</h1>
+    </div>
+    <div class="scenario-titlebar-right">
+      <div class="scenario-meta-row">
+        <div class="item"><div class="label">Commodities</div><div class="value">${s.commodities.join(' · ')}</div></div>
+        <div class="item"><div class="label">Companies</div><div class="value">${s.companies.length}<span style="font-family:var(--mono);font-size:0.7rem;color:var(--text-3);margin-left:6px;">filers</span></div></div>
+      </div>
+    </div>
+  `;
+
+  // Context
+  document.getElementById('scenarioContext').innerHTML = `
+    <div>
+      <p>${s.context}</p>
+    </div>
+    <div class="scenario-stat-card">
+      <span class="k">Chokepoint stat</span>
+      <span class="v">${s.chokepoint_stat}</span>
+    </div>
+  `;
+
+  // Exposure rows
+  const rows = matrix[id];
+  document.getElementById('exposureCount').textContent = `${rows.length} companies`;
+  const tbody = document.getElementById('exposureRows');
+
+  const impactLabel = {
+    SUPPLY_CHAIN: 'Supply chain',
+    LOGISTICS: 'Logistics operator',
+    REGIONAL_OPS: 'Regional operator',
+    MARKET_DEP: 'Sells into region'
+  };
+
+  rows.forEach((row, idx) => {
+    const c = companies[row.ticker];
+    const excerpt = c.excerpts[id];
+    const tr = document.createElement('tr');
+    tr.className = 'data-row';
+    tr.dataset.idx = idx;
+    tr.dataset.screenLabel = `Row · ${row.ticker}`;
+
+    tr.innerHTML = `
+      <td><span class="rank-num">${String(row.rank).padStart(2,'0')}</span></td>
+      <td class="ticker">${row.ticker}</td>
+      <td class="name">${c.name}</td>
+      <td><span class="impact-tag" data-impact="${row.impact_type}">${impactLabel[row.impact_type] || row.impact_type}</span></td>
+      <td class="sector hide-mobile">${c.sector}</td>
+      <td class="center"><span class="score-pill s${row.geographic}">${row.geographic}</span></td>
+      <td class="center"><span class="score-pill s${row.commodity}">${row.commodity}</span></td>
+      <td class="center"><span class="score-pill s${row.concentration}">${row.concentration}</span></td>
+      <td class="center"><span class="score-pill composite" data-score="${row.composite}">${row.composite}</span></td>
+      <td class="hide-mobile"><span class="confidence-tag" data-conf="${row.confidence}">${row.confidence}</span></td>
+      <td class="center">
+        <svg class="expand-chev" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 3L11 8L5 13" stroke="currentColor" stroke-width="1.5"/></svg>
+      </td>
+    `;
+    tbody.appendChild(tr);
+
+    const exp = document.createElement('tr');
+    exp.className = 'expansion-row';
+    exp.dataset.for = idx;
+    const kwHighlight = excerpt
+      ? excerpt.excerpt.replace(new RegExp(`(${excerpt.keyword.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'), '<mark>$1</mark>')
+      : '';
+    exp.innerHTML = `
+      <td colspan="11">
+        <div class="expansion-inner">
+          <div class="expansion-grid">
+            <div class="expansion-quote-pane">
+              ${excerpt ? `<span class="kw">KEYWORD · ${excerpt.keyword}</span>` : ''}
+              <div class="expansion-quote">${excerpt ? `“${kwHighlight}”` : 'No verbatim excerpt available for this row.'}</div>
+              <div class="expansion-note"><strong style="color:var(--text);font-weight:500;">${c.name}</strong> — ${row.note}</div>
+            </div>
+            <div class="expansion-meta-pane">
+              <div class="meta-row"><span class="meta-k">Filer</span><span class="meta-v">${c.name}</span></div>
+              <div class="meta-row"><span class="meta-k">Ticker · Sector</span><span class="meta-v mono">${c.ticker} · ${c.sector}</span></div>
+              <div class="meta-row"><span class="meta-k">CIK</span><span class="meta-v mono">${c.cik}</span></div>
+              <div class="meta-row"><span class="meta-k">FY${c.fy} 10-K · filed</span><span class="meta-v mono">${c.filing_date}</span></div>
+              <a class="sec-link" href="${c.filing_url}" target="_blank" rel="noopener">View on SEC.gov ↗</a>
+            </div>
+          </div>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(exp);
+
+    tr.addEventListener('click', () => {
+      const isOpen = tr.classList.toggle('expanded');
+      exp.classList.toggle('show', isOpen);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
