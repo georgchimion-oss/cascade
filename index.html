@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,22 +17,21 @@
     <a href="/" class="brand"><span class="brand-dot"></span>Cascade</a>
     <div class="nav-links">
       <a href="methodology.html">Methodology</a>
-      <a href="https://github.com/georgchimion-oss" target="_blank" rel="noopener">GitHub</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+      <a href="https://georg.miami" target="_blank" rel="noopener">georg.miami</a>
     </div>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Public-data POC · v1 · 2026-05-13</div>
-  <h1>When the world breaks,<br><span class="accent">whose supply chain breaks with it?</span></h1>
+  <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Public-data intelligence · 2026-05-13</div>
+  <h1>When the world breaks,<br><span class="accent">whose supply chain breaks</span> with it?</h1>
   <p class="hero-sub">
-    Cascade maps maritime-chokepoint disruptions to ranked exposure across US public companies — using only free public data: SEC EDGAR filings, UN Comtrade, GDELT, Sentinel imagery. Every claim is traceable to a real 10-K filing.
+    Cascade maps maritime-chokepoint disruptions to ranked exposure across US public companies — using only free public data: SEC EDGAR filings, UN Comtrade, GDELT, Sentinel imagery. Every claim is traceable to a real 10-K filing on SEC.gov.
   </p>
   <div class="hero-meta">
-    <span>★ 3 scenarios live</span>
-    <span>◆ 57 public companies tracked</span>
-    <span>● Every row backed by a verbatim SEC 10-K excerpt</span>
+    <span><strong>3</strong> ongoing chokepoint events</span>
+    <span><strong>57</strong> public companies tracked</span>
+    <span><strong>57</strong> verbatim SEC 10-K excerpts</span>
   </div>
 </header>
 
@@ -171,21 +170,21 @@
     <h2>What Cascade can and cannot see</h2>
     <div class="label">Honest limits</div>
   </div>
-  <div class="scenarios-grid">
-    <div class="scenario-card" style="cursor:default" onclick="event.preventDefault()">
-      <h3 style="color: var(--status-green)">✓ Visible to Cascade</h3>
-      <ul style="color: var(--text-2); padding-left: 1.4em; line-height: 1.8; font-size: 0.95rem;">
+  <div class="compare-grid">
+    <div class="compare-panel yes">
+      <h3>Visible to Cascade</h3>
+      <ul>
         <li>Public US 10-K and 10-Q risk-factor disclosures</li>
-        <li>Disclosed tier-1 supplier concentration (per Reg S-K)</li>
+        <li>Tier-1 supplier concentration disclosed in filings</li>
         <li>Geographic and commodity exposure language</li>
         <li>Corporate subsidiary trees (Exhibit 21)</li>
         <li>Historical AIS vessel positions</li>
         <li>Country-level bilateral trade via UN Comtrade</li>
       </ul>
     </div>
-    <div class="scenario-card" style="cursor:default" onclick="event.preventDefault()">
-      <h3 style="color: var(--status-red)">✗ Hidden from Cascade</h3>
-      <ul style="color: var(--text-2); padding-left: 1.4em; line-height: 1.8; font-size: 0.95rem;">
+    <div class="compare-panel no">
+      <h3>Hidden from Cascade</h3>
+      <ul>
         <li>Tier-2 and tier-3 suppliers (Sayari/Panjiva territory)</li>
         <li>Private US and foreign companies</li>
         <li>China customs at granular level</li>
@@ -205,28 +204,12 @@
     </div>
     <div class="footer-links">
       <a href="methodology.html">Methodology</a>
-      <a href="https://github.com/georgchimion-oss" target="_blank" rel="noopener">GitHub</a>
       <a href="https://georg.miami">georg.miami</a>
     </div>
   </div>
 </footer>
 
 <script>
-// Theme toggle
-const toggle = document.getElementById('themeToggle');
-const stored = localStorage.getItem('cascade-theme');
-if (stored) document.documentElement.setAttribute('data-theme', stored);
-function updateBtn() {
-  toggle.textContent = document.documentElement.getAttribute('data-theme') === 'light' ? '☀' : '☾';
-}
-updateBtn();
-toggle.addEventListener('click', () => {
-  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('cascade-theme', next);
-  updateBtn();
-});
-
 // Load scenarios
 fetch('data/scenarios.json')
   .then(r => r.json())

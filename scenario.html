@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,8 +13,7 @@
     <a href="/" class="brand"><span class="brand-dot"></span>Cascade</a>
     <div class="nav-links">
       <a href="methodology.html">Methodology</a>
-      <a href="https://github.com/georgchimion-oss" target="_blank" rel="noopener">GitHub</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+      <a href="https://georg.miami" target="_blank" rel="noopener">georg.miami</a>
     </div>
   </div>
 </nav>
@@ -78,28 +77,12 @@
     </div>
     <div class="footer-links">
       <a href="methodology.html">Methodology</a>
-      <a href="https://github.com/georgchimion-oss" target="_blank" rel="noopener">GitHub</a>
       <a href="https://georg.miami">georg.miami</a>
     </div>
   </div>
 </footer>
 
 <script>
-// Theme toggle
-const toggle = document.getElementById('themeToggle');
-const stored = localStorage.getItem('cascade-theme');
-if (stored) document.documentElement.setAttribute('data-theme', stored);
-function updateBtn() {
-  toggle.textContent = document.documentElement.getAttribute('data-theme') === 'light' ? '☀' : '☾';
-}
-updateBtn();
-toggle.addEventListener('click', () => {
-  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('cascade-theme', next);
-  updateBtn();
-});
-
 // Read scenario id
 const params = new URLSearchParams(location.search);
 const id = params.get('id') || 'hormuz';

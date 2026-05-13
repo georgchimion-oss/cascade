@@ -234,6 +234,28 @@
   ],
   "suez": [
     {
+      "ticker": "AMZN",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 3,
+      "composite": 9,
+      "confidence": "implicit",
+      "impact_type": "SUPPLY_CHAIN",
+      "note": "E-commerce \u2014 third-party seller marketplace concentrates Asia\u2192US ocean freight; international segment shipping costs disclosed.",
+      "rank": 1
+    },
+    {
+      "ticker": "WMT",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 3,
+      "composite": 9,
+      "confidence": "explicit",
+      "impact_type": "SUPPLY_CHAIN",
+      "note": "Largest US importer of Chinese-made goods. Names supply chain challenges, tariffs, geopolitical conditions as forward-looking risks. Volume of affected ocean freight is enormous.",
+      "rank": 2
+    },
+    {
       "ticker": "BBY",
       "geographic": 3,
       "commodity": 3,
@@ -241,8 +263,8 @@
       "composite": 8,
       "confidence": "explicit",
       "impact_type": "SUPPLY_CHAIN",
-      "note": "Consumer-electronics retailer \u2014 explicitly names Panama Canal, Red Sea, AND Suez Canal as critical trade routes.",
-      "rank": 1
+      "note": "Consumer-electronics retailer \u2014 explicitly names Panama Canal, Red Sea, AND Suez Canal as critical trade routes. Most explicit disclosure in the corpus.",
+      "rank": 3
     },
     {
       "ticker": "COCO",
@@ -253,18 +275,84 @@
       "confidence": "explicit",
       "impact_type": "SUPPLY_CHAIN",
       "note": "Coconut-water importer \u2014 names Gulf of Aden + Red Sea avoidance driving transit-time instability.",
-      "rank": 2
+      "rank": 4
     },
     {
-      "ticker": "WMT",
-      "geographic": 2,
+      "ticker": "NKE",
+      "geographic": 3,
       "commodity": 3,
+      "concentration": 2,
+      "composite": 8,
+      "confidence": "explicit",
+      "impact_type": "SUPPLY_CHAIN",
+      "note": "Footwear/apparel \u2014 Vietnam + China manufacturing all transits Asia\u2192US ocean freight; names tariff + geopolitical material risk.",
+      "rank": 5
+    },
+    {
+      "ticker": "TGT",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 2,
+      "composite": 8,
+      "confidence": "explicit",
+      "impact_type": "SUPPLY_CHAIN",
+      "note": "Big-box retailer \u2014 discloses import-capacity / carrier-capacity constraints as material risk. ~50%+ private-label sourced from Asia.",
+      "rank": 6
+    },
+    {
+      "ticker": "ARRY",
+      "geographic": 3,
+      "commodity": 2,
       "concentration": 2,
       "composite": 7,
       "confidence": "explicit",
       "impact_type": "SUPPLY_CHAIN",
-      "note": "Big box retailer \u2014 names supply chain challenges, tariffs, geopolitical conditions in forward-looking statements.",
-      "rank": 3
+      "note": "Solar equipment \u2014 Red Sea disruption named as cause of container shipping + Asian port congestion.",
+      "rank": 7
+    },
+    {
+      "ticker": "GIII",
+      "geographic": 3,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 7,
+      "confidence": "explicit",
+      "impact_type": "SUPPLY_CHAIN",
+      "note": "Apparel \u2014 names Suez Canal and Red Sea disruption as material supply chain risk.",
+      "rank": 8
+    },
+    {
+      "ticker": "HD",
+      "geographic": 3,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 7,
+      "confidence": "explicit",
+      "impact_type": "SUPPLY_CHAIN",
+      "note": "Home improvement \u2014 names shipping capacity constraints + import disruption. China-sourced home goods are a core category.",
+      "rank": 9
+    },
+    {
+      "ticker": "LOW",
+      "geographic": 3,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 7,
+      "confidence": "explicit",
+      "impact_type": "SUPPLY_CHAIN",
+      "note": "Home improvement \u2014 discloses tariff / import disruption as material risk; significant China-sourced inventory.",
+      "rank": 10
+    },
+    {
+      "ticker": "RL",
+      "geographic": 3,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 7,
+      "confidence": "explicit",
+      "impact_type": "SUPPLY_CHAIN",
+      "note": "Luxury apparel \u2014 names 'recent Red Sea crisis' driving shipping delays + inventory shortages.",
+      "rank": 11
     },
     {
       "ticker": "WSM",
@@ -275,73 +363,7 @@
       "confidence": "explicit",
       "impact_type": "SUPPLY_CHAIN",
       "note": "Home-furniture retailer \u2014 names Suez Canal, Strait of Hormuz, and Cape of Good Hope rerouting in 10-K.",
-      "rank": 4
-    },
-    {
-      "ticker": "GIII",
-      "geographic": 3,
-      "commodity": 2,
-      "concentration": 1,
-      "composite": 6,
-      "confidence": "explicit",
-      "impact_type": "SUPPLY_CHAIN",
-      "note": "Apparel \u2014 names Suez Canal and Red Sea disruption as material supply chain risk.",
-      "rank": 5
-    },
-    {
-      "ticker": "NKE",
-      "geographic": 2,
-      "commodity": 2,
-      "concentration": 2,
-      "composite": 6,
-      "confidence": "explicit",
-      "impact_type": "SUPPLY_CHAIN",
-      "note": "Footwear \u2014 discloses 'material gross incremental increase' from new tariffs; geopolitical Asia exposure.",
-      "rank": 6
-    },
-    {
-      "ticker": "RL",
-      "geographic": 3,
-      "commodity": 2,
-      "concentration": 1,
-      "composite": 6,
-      "confidence": "explicit",
-      "impact_type": "SUPPLY_CHAIN",
-      "note": "Luxury apparel \u2014 names 'recent Red Sea crisis' driving shipping delays + inventory shortages.",
-      "rank": 7
-    },
-    {
-      "ticker": "TGT",
-      "geographic": 2,
-      "commodity": 2,
-      "concentration": 2,
-      "composite": 6,
-      "confidence": "explicit",
-      "impact_type": "SUPPLY_CHAIN",
-      "note": "Big box retailer \u2014 discloses import capacity / carrier capacity constraints as material operational risk.",
-      "rank": 8
-    },
-    {
-      "ticker": "ARRY",
-      "geographic": 2,
-      "commodity": 2,
-      "concentration": 1,
-      "composite": 5,
-      "confidence": "explicit",
-      "impact_type": "SUPPLY_CHAIN",
-      "note": "Solar equipment \u2014 Red Sea disruption named as cause of container shipping + Asian port congestion.",
-      "rank": 9
-    },
-    {
-      "ticker": "HD",
-      "geographic": 2,
-      "commodity": 2,
-      "concentration": 1,
-      "composite": 5,
-      "confidence": "explicit",
-      "impact_type": "SUPPLY_CHAIN",
-      "note": "Home improvement retailer \u2014 names shipping capacity constraints + import disruption as material risk.",
-      "rank": 10
+      "rank": 12
     },
     {
       "ticker": "LAKE",
@@ -352,28 +374,6 @@
       "confidence": "explicit",
       "impact_type": "SUPPLY_CHAIN",
       "note": "Industrial safety \u2014 discloses Iran/Middle East instability + shipping restrictions affecting imports.",
-      "rank": 11
-    },
-    {
-      "ticker": "LOW",
-      "geographic": 2,
-      "commodity": 2,
-      "concentration": 1,
-      "composite": 5,
-      "confidence": "implicit",
-      "impact_type": "SUPPLY_CHAIN",
-      "note": "Home improvement retailer \u2014 names tariff/import disruption as adverse risk.",
-      "rank": 12
-    },
-    {
-      "ticker": "AMZN",
-      "geographic": 1,
-      "commodity": 2,
-      "concentration": 1,
-      "composite": 4,
-      "confidence": "implicit",
-      "impact_type": "SUPPLY_CHAIN",
-      "note": "E-commerce \u2014 international segment exposed to shipping costs; large Asia\u2192US freight footprint.",
       "rank": 13
     },
     {
