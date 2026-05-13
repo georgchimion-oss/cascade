@@ -29,15 +29,22 @@
     <div id="scenarioContext" class="scenario-context"></div>
 
     <details class="collapse">
-      <summary>How exposure is scored</summary>
+      <summary>How to read this table</summary>
       <div class="collapse-body">
-        <p>Each company gets three scores from 0 to 3, summed into a composite (0–9).</p>
+        <p><strong>Rows are grouped by impact type</strong> — top of the list is whose supply chain is most directly affected:</p>
+        <div style="margin: 12px 0; line-height: 2;">
+          <span class="impact-tag" data-impact="SUPPLY_CHAIN">Supply chain</span> &nbsp; their inputs depend on what flows through the chokepoint (refiners' crude, retailers' Asia freight, chip-buyers' Taiwan wafers).<br>
+          <span class="impact-tag" data-impact="LOGISTICS">Logistics operator</span> &nbsp; they operate ON the chokepoint (tanker companies, freight brokers).<br>
+          <span class="impact-tag" data-impact="REGIONAL_OPS">Regional operator</span> &nbsp; their own assets/operations are in the affected region (oil majors with Mid East production, defense contractors selling to Taiwan).<br>
+          <span class="impact-tag" data-impact="MARKET_DEP">Sells into region</span> &nbsp; demand-side exposure (equipment makers selling INTO Taiwan fabs).
+        </div>
+        <p style="margin-top: 16px;"><strong>Scoring</strong> — each company gets three scores from 0 to 3, summed into a composite (0–9).</p>
         <div class="score-explainer" style="margin-top: 12px;">
           <div class="axis"><div class="axis-name">GEOGRAPHIC</div><div class="score">0–3</div><div>Does the 10-K name the affected region in Item 1A (Risk Factors) or Item 7 (MD&A)?</div></div>
           <div class="axis"><div class="axis-name">COMMODITY</div><div class="score">0–3</div><div>Does the company depend on a commodity that transits the chokepoint?</div></div>
           <div class="axis"><div class="axis-name">CONCENTRATION</div><div class="score">0–3</div><div>Disclosed single-source supplier risk or supplier-region concentration?</div></div>
         </div>
-        <p style="margin-top: 12px;"><strong>Confidence tier:</strong> <span class="confidence-tag" data-conf="explicit">Explicit</span> the filing names the region by name. <span class="confidence-tag" data-conf="implicit">Implicit</span> the filing describes the dependency without naming the chokepoint. <span class="confidence-tag" data-conf="inferred">Inferred</span> industry context plus a thin disclosure.</p>
+        <p style="margin-top: 12px;"><strong>Confidence:</strong> <span class="confidence-tag" data-conf="explicit">Explicit</span> the filing names the region. <span class="confidence-tag" data-conf="implicit">Implicit</span> the filing describes the dependency without naming the chokepoint.</p>
       </div>
     </details>
 
@@ -48,6 +55,7 @@
             <th style="width: 34px;">#</th>
             <th>Ticker</th>
             <th>Company</th>
+            <th>Impact type</th>
             <th class="hide-mobile">Sector</th>
             <th class="center" title="Geographic exposure">G</th>
             <th class="center" title="Commodity exposure">C</th>
@@ -137,10 +145,17 @@ Promise.all([
     const excerpt = c.excerpts[id];
     const tr = document.createElement('tr');
     tr.dataset.idx = idx;
+    const impactLabel = {
+      SUPPLY_CHAIN: 'Supply chain',
+      LOGISTICS: 'Logistics operator',
+      REGIONAL_OPS: 'Regional operator',
+      MARKET_DEP: 'Sells into region'
+    }[row.impact_type] || row.impact_type;
     tr.innerHTML = `
       <td><span style="color: var(--text-3); font-family: 'JetBrains Mono', monospace; font-size: 0.86rem;">${String(row.rank).padStart(2,'0')}</span></td>
       <td class="ticker">${row.ticker}</td>
       <td class="name">${c.name}</td>
+      <td><span class="impact-tag" data-impact="${row.impact_type}">${impactLabel}</span></td>
       <td class="sector hide-mobile">${c.sector}</td>
       <td class="center"><span class="score-pill">${row.geographic}</span></td>
       <td class="center"><span class="score-pill">${row.commodity}</span></td>
@@ -157,7 +172,7 @@ Promise.all([
     exp.dataset.for = idx;
     const kwHighlight = excerpt ? excerpt.excerpt.replace(new RegExp(`(${excerpt.keyword})`, 'gi'), '<mark style="background: var(--accent-soft); color: var(--accent); padding: 1px 4px; border-radius: 3px;">$1</mark>') : '';
     exp.innerHTML = `
-      <td colspan="10">
+      <td colspan="11">
         <div class="expansion-inner">
           <div class="expansion-note"><strong>${c.name}</strong> — ${row.note}</div>
           ${excerpt ? `
