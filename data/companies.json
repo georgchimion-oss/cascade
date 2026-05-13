@@ -1,0 +1,447 @@
+{
+  "XOM": {
+    "ticker": "XOM",
+    "name": "Exxon Mobil Corporation",
+    "sector": "Integrated Oil & Gas",
+    "cik": "0000034088",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+    "filing_date": "2026-02-18",
+    "fy": "2025",
+    "excerpts": {
+      "hormuz": {
+        "keyword": "Middle East",
+        "excerpt": "0 Total Asia Pacific 659 3.8 3.8 2.1 Middle East Al Jubail Saudi Arabia \u25b2 \u25cf 50 \u2014 0.7 0.7 \u2014 Yanbu Saudi Arabia \u25a0 \u25cf 50 200 1.0 0.7 0."
+      }
+    }
+  },
+  "CVX": {
+    "ticker": "CVX",
+    "name": "Chevron Corporation",
+    "sector": "Integrated Oil & Gas",
+    "cik": "0000093410",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+    "filing_date": "2026-02-24",
+    "fy": "2025",
+    "excerpts": {
+      "hormuz": {
+        "keyword": "Middle East",
+        "excerpt": "ds and services; changing economic, regulatory and political environments in the various countries in which the company operates, including Venezuela; general domestic and international economic, market and political conditions, including the conflict between Russia and Ukraine, the conflict in the Middle East and the global response to these hostilities; changing refining, marketing and chemicals margins; the company\u2019s ability to realize anticipated cost savings and efficiencies associated with enterprise structural cost reduction initiatives; actions of competitors or regulators; timing of e"
+      }
+    }
+  },
+  "SLB": {
+    "ticker": "SLB",
+    "name": "SLB (Schlumberger)",
+    "sector": "Oilfield Services",
+    "cik": "0000087347",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/87347/000119312526021017/slb-20251231.htm",
+    "filing_date": "2026-01-23",
+    "fy": "2025",
+    "excerpts": {
+      "hormuz": {
+        "keyword": "Iran",
+        "excerpt": "In 2013, SLB wound down its service operations in Iran. Prior to this, certain non-US subsidiaries provided oilfield services to the National Iranian Oil Company and certain of its affiliates (\u201cNIOC\u201d)."
+      }
+    }
+  },
+  "HAL": {
+    "ticker": "HAL",
+    "name": "Halliburton Company",
+    "sector": "Oilfield Services",
+    "cik": "0000045012",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/45012/000004501226000015/hal-20251231.htm",
+    "filing_date": "2026-02-06",
+    "fy": "2025",
+    "excerpts": {
+      "hormuz": {
+        "keyword": "Middle East",
+        "excerpt": "The business operations of our divisions are organized around four primary geographic regions: North America, Latin America, Europe/Africa/CIS, and Middle East/Asia. In 2025 , 2024 , and 2023 , based on the location of services provided and products sold 39% , 40% , and 44% , respectively, of our consolidated revenue was from the United States (U."
+      }
+    }
+  },
+  "PARR": {
+    "ticker": "PARR",
+    "name": "Par Pacific Holdings",
+    "sector": "Petroleum Refining",
+    "cik": "0000821483",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm",
+    "filing_date": "2026-02-25",
+    "fy": "2025",
+    "excerpts": {
+      "hormuz": {
+        "keyword": "Strait of Hormuz",
+        "excerpt": "The Russia-Ukraine war, the Israel-Palestine conflict, the political activity in Venezuela, Houthi-related disruptions in the Red Sea, and tensions involving Iran and the Strait of Hormuz have all continued to disrupt global trade patterns, increase crude oil price volatility, and, at times, increase freight costs and delivery times."
+      }
+    }
+  },
+  "CLB": {
+    "ticker": "CLB",
+    "name": "Core Laboratories",
+    "sector": "Oilfield Services",
+    "cik": "0001958086",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1958086/000119312526118177/clb-20251231.htm",
+    "filing_date": "2026-03-23",
+    "fy": "2025",
+    "excerpts": {
+      "hormuz": {
+        "keyword": "Strait of Hormuz",
+        "excerpt": "since the conflict began, Iran has targeted and launched numerous attacks on critical infrastructure in the region, including refining facilities, maritime ports and international commercial marine vessels, resulting in many vessel operators and charterers re-routing to avoid the Persian Gulf, the Strait of Hormuz and adjacent regional waters, worsening existing supply chain issues, including delays in supplier deliveries, extended lead times and increased cost of freight, and impacts to the shipment of crude oil and refined products."
+      }
+    }
+  },
+  "TTI": {
+    "ticker": "TTI",
+    "name": "TETRA Technologies",
+    "sector": "Oilfield Services",
+    "cik": "0000844965",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/844965/000084496526000015/tti-20251231.htm",
+    "filing_date": "2026-02-25",
+    "fy": "2025",
+    "excerpts": {
+      "hormuz": {
+        "keyword": "Strait of Hormuz",
+        "excerpt": "s such as the coronavirus (\u201cCOVID-19\u201d); \u2022 acts of terrorism, war or political or civil unrest in the United States or elsewhere, including the current conflict between Russia and Ukraine, the conflict in the Israel-Gaza region, heightened tensions with i Iran, including any potential closure of the Strait of Hormuz and other continued hostilities in the Middle East, and maritime piracy attacks; \u2022 changes in laws and regulations, or the imposition of economic or trade sanctions affecting international commercial transactions including legislative, regulatory, trade and policy changes associated"
+      }
+    }
+  },
+  "NCSM": {
+    "ticker": "NCSM",
+    "name": "NCS Multistage Holdings",
+    "sector": "Oilfield Services",
+    "cik": "0001692427",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1692427/000143774926007065/ncsm20251231_10k.htm",
+    "filing_date": "2026-03-05",
+    "fy": "2025",
+    "excerpts": {
+      "hormuz": {
+        "keyword": "Strait of Hormuz",
+        "excerpt": "involvement in Venezuela, and military action in the Middle East, including the escalation of hostilities involving the United States and Israel and Iran and associated disruptions and threats to commercial shipping in the Strait of Hormuz; \u25cf technological advances affecting energy demand, generation, consumption, and operations, including the adoption of AI and machine learning techniques; \u25cf the proximity and capacity of oil and natural gas pipelines and other transportation capacity; \u25cf alternative energy requirements, technological advances and demand for alternative energy sources; \u25cf energy"
+      }
+    }
+  },
+  "INSW": {
+    "ticker": "INSW",
+    "name": "International Seaways",
+    "sector": "Marine Shipping (Tankers)",
+    "cik": "0001679049",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926020113/insw-20251231x10k.htm",
+    "filing_date": "2026-02-26",
+    "fy": "2025",
+    "excerpts": {
+      "suez": {
+        "keyword": "Red Sea",
+        "excerpt": "controlled entity; \u25cf the impact of changes in fuel prices; \u25cf acts of piracy on ocean-going vessels; \u25cf terrorist attacks and international hostilities and instability, including attacks against merchant vessels in the Red Sea and the Gulf of Aden by Iran-backed Houthi militants based in Yemen; \u25cf the war between Russia and Ukraine could adversely affect INSW\u2019s business; \u25cf the impact of public health threats and outbreaks of other highly communicable diseases; \u25cf the effect of the Company\u2019s indebtedness on its ability to finance operations, pursue desirable business opportunities and successfully "
+      }
+    }
+  },
+  "LPG": {
+    "ticker": "LPG",
+    "name": "Dorian LPG",
+    "sector": "Marine Shipping (LPG)",
+    "cik": "0001596993",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1596993/000159699325000034/lpg-20250331x10k.htm",
+    "filing_date": "2025-05-29",
+    "fy": "2025",
+    "excerpts": {
+      "suez": {
+        "keyword": "Red Sea",
+        "excerpt": "t impact tonnage requirements, including without limitation, tariffs that have been or may be imposed by various countries including without limitation the United Sates and China, changes resulting from the ongoing conflicts in Ukraine and the Middle East, including the recent vessel attacks in the Red Sea, which has resulted in companies re-routing vessels around the Cape of Good Hope rather than transiting through the Suez Canal and/or the Red Sea; \u200b \u25cf compliance with laws, treaties, rules, regulations and policies (including amendments or other changes thereto) applicable to the liquefied p"
+      }
+    }
+  },
+  "ARRY": {
+    "ticker": "ARRY",
+    "name": "Array Technologies",
+    "sector": "Solar Equipment",
+    "cik": "0001820721",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1820721/000182072126000008/arry-20251231.htm",
+    "filing_date": "2026-02-25",
+    "fy": "2025",
+    "excerpts": {
+      "suez": {
+        "keyword": "Red Sea",
+        "excerpt": "obal trade environment, including the continuation or imposition of import tariffs or other import restrictions; geopolitical, macroeconomic and other market conditions unrelated to our operating performance including but not limited to a pandemic, the Russia-Ukraine war, attacks on shipping in the Red Sea, conflict in the Middle East, changing trade policies, inflation and interest rates; our ability to convert our orders in backlog into revenue; the reduction, elimination or expiration, or our failure to optimize the benefits of government incentives for, or regulations mandating the use of,"
+      }
+    }
+  },
+  "COCO": {
+    "ticker": "COCO",
+    "name": "Vita Coco Company",
+    "sector": "Consumer Beverages",
+    "cik": "0001482981",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1482981/000148298126000022/coco-20251231.htm",
+    "filing_date": "2026-02-18",
+    "fy": "2025",
+    "excerpts": {
+      "suez": {
+        "keyword": "Red Sea",
+        "excerpt": "We experienced instability in pricing and increased transit times, due to ocean carriers avoiding the Gulf of Aden and Red Sea regions due primarily to concerns that Houthi forces, based in Yemen, may attack freighters."
+      }
+    }
+  },
+  "RL": {
+    "ticker": "RL",
+    "name": "Ralph Lauren",
+    "sector": "Apparel & Luxury Goods",
+    "cik": "0001037038",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1037038/000103703825000011/rl-20250329.htm",
+    "filing_date": "2025-05-22",
+    "fy": "2025",
+    "excerpts": {
+      "suez": {
+        "keyword": "Red Sea",
+        "excerpt": "uppliers, vendors, and lenders, including potential business disruptions related to ongoing military conflicts taking place in various parts of the world, most notably the Russia-Ukraine and Israel-Hamas wars, other recent hostilities in the Middle East, and militant attacks on cargo vessels in the Red Sea, civil and political unrest, diplomatic tensions between the U.S. and other countries, high interest rates, and bank failures, among other factors described herein; \u2022 the impact to our business resulting from a recession or changes in consumers' ability, willingness, or preferences to purcha"
+      }
+    }
+  },
+  "GIII": {
+    "ticker": "GIII",
+    "name": "G-III Apparel Group",
+    "sector": "Apparel",
+    "cik": "0000821002",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/821002/000110465926033891/giii-20260131x10k.htm",
+    "filing_date": "2026-03-24",
+    "fy": "2025",
+    "excerpts": {
+      "suez": {
+        "keyword": "Red Sea",
+        "excerpt": "Conflicts in the Middle East continue to cause major disruptions to global supply chains by impacting critical shipping routes through the Suez Canal and Red Sea for cargo, adding time and cost to shipments. The escalation of these conflicts as a result of the latest developments in Iran may further negatively impact the timely receipt of inventory as well as increase our shipping costs."
+      }
+    }
+  },
+  "CHRW": {
+    "ticker": "CHRW",
+    "name": "C.H. Robinson Worldwide",
+    "sector": "Logistics & Freight",
+    "cik": "0001043277",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/chrw-20251231.htm",
+    "filing_date": "2026-02-13",
+    "fy": "2025",
+    "excerpts": {
+      "suez": {
+        "keyword": "Red Sea",
+        "excerpt": "d our ability to respond to them, including: \u2022 changes in political conditions and in governmental policies; \u2022 changes in and compliance with international and domestic laws and regulations; and \u2022 wars, civil unrest, acts of terrorism, and other global conflicts, such as the current conflict in the Red Sea, which is impacting the global freight market. We may be subject to negative impacts of catastrophic events."
+      }
+    }
+  },
+  "WSM": {
+    "ticker": "WSM",
+    "name": "Williams-Sonoma",
+    "sector": "Specialty Retail",
+    "cik": "0000719955",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/719955/000071995526000059/wsm-20260201.htm",
+    "filing_date": "2026-03-26",
+    "fy": "2025",
+    "excerpts": {
+      "suez": {
+        "keyword": "Suez",
+        "excerpt": "For example, instability in the Middle East is deterring commercial vessels from traveling through the Suez Canal and the Strait of Hormuz, and as a result, vessels are now traveling around the Cape of Good Hope, South Africa, resulting in longer transit times and increased costs."
+      }
+    }
+  },
+  "ULH": {
+    "ticker": "ULH",
+    "name": "Universal Logistics Holdings",
+    "sector": "Trucking & Logistics",
+    "cik": "0001308208",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1308208/000119312526108365/ulh-20251231.htm",
+    "filing_date": "2026-03-16",
+    "fy": "2025",
+    "excerpts": {
+      "suez": {
+        "keyword": "Red Sea",
+        "excerpt": "For example, instability in regions surrounding key shipping passages, including the Persian Gulf, the Strait of Hormuz, the Red Sea, or other strategic maritime channels, could interfere with commercial shipping activity, increase shipping costs, disrupt global supply chains, and contribute to volatility in energy and commodity markets."
+      }
+    }
+  },
+  "LAKE": {
+    "ticker": "LAKE",
+    "name": "Lakeland Industries",
+    "sector": "Industrial Safety Equipment",
+    "cik": "0000798081",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/798081/000119312526159176/lake-20260131.htm",
+    "filing_date": "2026-04-16",
+    "fy": "2025",
+    "excerpts": {}
+  },
+  "AAPL": {
+    "ticker": "AAPL",
+    "name": "Apple Inc.",
+    "sector": "Consumer Electronics",
+    "cik": "0000320193",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+    "filing_date": "2025-10-31",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "Taiwan",
+        "excerpt": "Greater China includes China mainland, Hong Kong and Taiwan. Rest of Asia Pacific includes Australia, New Zealand and those Asian countries not included in the Company\u2019s other reportable segments."
+      }
+    }
+  },
+  "NVDA": {
+    "ticker": "NVDA",
+    "name": "NVIDIA Corporation",
+    "sector": "Semiconductors",
+    "cik": "0001045810",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "filing_date": "2026-02-25",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "TSMC",
+        "excerpt": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers."
+      }
+    }
+  },
+  "AMD": {
+    "ticker": "AMD",
+    "name": "Advanced Micro Devices",
+    "sector": "Semiconductors",
+    "cik": "0000002488",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+    "filing_date": "2026-02-04",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "TSMC",
+        "excerpt": "Manufacturing Arrangements and Assembly and Test Facilities Third-Party Wafer Foundry Facilities We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc."
+      }
+    }
+  },
+  "INTC": {
+    "ticker": "INTC",
+    "name": "Intel Corporation",
+    "sector": "Semiconductors",
+    "cik": "0000050863",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+    "filing_date": "2026-01-23",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "TSMC",
+        "excerpt": "In such event, we would expect, over time, to shift manufacturing to third-party foundries, particularly TSMC, as we develop products for nodes beyond Intel 18A and its derivative node, Intel 18A-P."
+      }
+    }
+  },
+  "MU": {
+    "ticker": "MU",
+    "name": "Micron Technology",
+    "sector": "Memory Semiconductors",
+    "cik": "0000723125",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm",
+    "filing_date": "2025-10-03",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "Taiwan",
+        "excerpt": "For our locations in Singapore and Taiwan, this is also a combination of bringing fabrication and back-end manufacturing together."
+      }
+    }
+  },
+  "AMAT": {
+    "ticker": "AMAT",
+    "name": "Applied Materials",
+    "sector": "Semi Equipment",
+    "cik": "0000006951",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/6951/000162828025056742/amat-20251026.htm",
+    "filing_date": "2025-12-12",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "Taiwan",
+        "excerpt": "We utilize a distributed manufacturing model under which manufacturing and supply chain activities are conducted in various countries, including United States, Singapore, Japan, China, Korea, Taiwan, Israel and other countries in Asia and Europe. We use qualified vendors, including contract manufacturers, to supply parts, services and product support."
+      }
+    }
+  },
+  "LRCX": {
+    "ticker": "LRCX",
+    "name": "Lam Research",
+    "sector": "Semi Equipment",
+    "cik": "0000707549",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/707549/000070754925000075/lrcx-20250629.htm",
+    "filing_date": "2025-08-11",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "Taiwan Semiconductor",
+        "excerpt": "Our most significant customers during the fiscal years ending June 29, 2025, June 30, 2024, and June 25, 2023 included Samsung Electronics Company, Ltd. and Taiwan Semiconductor Manufacturing Company. A material reduction in orders from our customers could adversely affect our results of operations and projected financial condition."
+      }
+    }
+  },
+  "FOXF": {
+    "ticker": "FOXF",
+    "name": "Fox Factory Holding",
+    "sector": "Specialty Industrial",
+    "cik": "0001424929",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1424929/000142492926000012/foxf-20260102.htm",
+    "filing_date": "2026-02-27",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "Taiwan",
+        "excerpt": "contained in this Annual Report on Form 10-K are subject to numerous risks and uncertainties, including but not limited to risks related to: \u2022 changes in general economic conditions, including, among others, market and macro-economic disruptions resulting from escalating tensions between China and Taiwan, or similar events, due to inflation, higher interest rates, or tariffs, or due to the spread of infectious or contagious disease or public health issues; \u2022 our dependency on a limited number of suppliers for materials, component parts, and product could lead to an increase in material costs, "
+      }
+    }
+  },
+  "CRSR": {
+    "ticker": "CRSR",
+    "name": "Corsair Gaming",
+    "sector": "Computer Peripherals",
+    "cik": "0001743759",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1743759/000119312526067833/crsr-20251231.htm",
+    "filing_date": "2026-02-25",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "Taiwan",
+        "excerpt": "| 2025 Form 10-K | 6 Table of Contents Production and Operations We believe we have developed a global and scalable production and operations infrastructure that allows us to deliver our products promptly and cost-effectively. We operate a facility in Taiwan where we assemble, test, package and ultimately supply nearly all of our DRAM modules and a significant portion of our customized gaming controllers and liquid cooling products."
+      }
+    }
+  },
+  "HPQ": {
+    "ticker": "HPQ",
+    "name": "HP Inc.",
+    "sector": "Personal Computing",
+    "cik": "0000047217",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/hpq-20251031.htm",
+    "filing_date": "2025-12-10",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "Taiwan",
+        "excerpt": "ological trends, including artificial intelligence; \u2022 the use of artificial intelligence; \u2022 the impact of macroeconomic and geopolitical trends, changes and events, including global trade policies, the ongoing military conflict in Ukraine, continued instability in the Middle East or tensions in the Taiwan Strait and South China Sea and the regional and global ramifications of these events; \u2022 volatility in global capital markets and foreign currency, changes in benchmark interest rates, the effects of inflation and instability of financial institutions; \u2022 risks associated with HP\u2019s internationa"
+      }
+    }
+  },
+  "UI": {
+    "ticker": "UI",
+    "name": "Ubiquiti Inc.",
+    "sector": "Networking Equipment",
+    "cik": "0001511737",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1511737/000151173725000053/ubnt-20250630.htm",
+    "filing_date": "2025-08-22",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "Taiwan",
+        "excerpt": "t of various accounting policies and rules adopted by the Financial Accounting Standards Board, political unrest, conflicts and uncertainties in the Middle East, Eastern Europe and Asia Pacific, including the military conflict between Russia and Ukraine and the escalating tensions between China and Taiwan on our business and results of operations. Forward-looking statements are subject to risks and uncertainties that could cause actual results to differ materially from those projected."
+      }
+    }
+  },
+  "ENTG": {
+    "ticker": "ENTG",
+    "name": "Entegris Inc.",
+    "sector": "Semi Materials & Equipment",
+    "cik": "0001101302",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1101302/000110130226000012/entg-20251231.htm",
+    "filing_date": "2026-02-11",
+    "fy": "2025",
+    "excerpts": {
+      "taiwan": {
+        "keyword": "TSMC",
+        "excerpt": "8 Table of Contents 2025 2024 2023 Percentage of net sales to top customers: Taiwan Semiconductor Manufacturing Company (TSMC) 16% 16% 11% Remaining top ten customers 34% 32% 32% Total top ten customers 50% 48% 43% Percentage of net sales by market: Domestic/U."
+      }
+    }
+  }
+}

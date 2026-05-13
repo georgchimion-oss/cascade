@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scenario — Cascade</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand"><span class="brand-dot"></span>Cascade</a>
+    <div class="nav-links">
+      <a href="methodology.html">Methodology</a>
+      <a href="https://github.com/georgchimion-oss/cascade" target="_blank" rel="noopener">GitHub</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+  <div class="scenario-hero">
+    <a href="/" class="back-link">← All scenarios</a>
+    <div id="scenarioHeader"></div>
+  </div>
+
+  <div class="section">
+    <div id="scenarioContext" class="scenario-context"></div>
+
+    <details class="collapse">
+      <summary>How exposure is scored</summary>
+      <div class="collapse-body">
+        <p>Each company gets three scores from 0 to 3, summed into a composite (0–9).</p>
+        <div class="score-explainer" style="margin-top: 12px;">
+          <div class="axis"><div class="axis-name">GEOGRAPHIC</div><div class="score">0–3</div><div>Does the 10-K name the affected region in Item 1A (Risk Factors) or Item 7 (MD&A)?</div></div>
+          <div class="axis"><div class="axis-name">COMMODITY</div><div class="score">0–3</div><div>Does the company depend on a commodity that transits the chokepoint?</div></div>
+          <div class="axis"><div class="axis-name">CONCENTRATION</div><div class="score">0–3</div><div>Disclosed single-source supplier risk or supplier-region concentration?</div></div>
+        </div>
+        <p style="margin-top: 12px;"><strong>Confidence tier:</strong> <span class="confidence-tag" data-conf="explicit">Explicit</span> the filing names the region by name. <span class="confidence-tag" data-conf="implicit">Implicit</span> the filing describes the dependency without naming the chokepoint. <span class="confidence-tag" data-conf="inferred">Inferred</span> industry context plus a thin disclosure.</p>
+      </div>
+    </details>
+
+    <div class="exposure-table-wrap">
+      <table class="exposure-table">
+        <thead>
+          <tr>
+            <th style="width: 34px;">#</th>
+            <th>Ticker</th>
+            <th>Company</th>
+            <th class="hide-mobile">Sector</th>
+            <th class="center" title="Geographic exposure">G</th>
+            <th class="center" title="Commodity exposure">C</th>
+            <th class="center" title="Concentration / single-source">S</th>
+            <th class="center">Score</th>
+            <th class="hide-mobile">Confidence</th>
+            <th class="expand-cell"></th>
+          </tr>
+        </thead>
+        <tbody id="exposureRows"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-disclaimer">
+      Every excerpt is verbatim from a real SEC 10-K filing on EDGAR. Click a row to see the quote and a deep link to the source.
+    </div>
+    <div class="footer-links">
+      <a href="methodology.html">Methodology</a>
+      <a href="https://github.com/georgchimion-oss/cascade" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://georg.miami">georg.miami</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Theme toggle
+const toggle = document.getElementById('themeToggle');
+const stored = localStorage.getItem('cascade-theme');
+if (stored) document.documentElement.setAttribute('data-theme', stored);
+function updateBtn() {
+  toggle.textContent = document.documentElement.getAttribute('data-theme') === 'light' ? '☀' : '☾';
+}
+updateBtn();
+toggle.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('cascade-theme', next);
+  updateBtn();
+});
+
+// Read scenario id
+const params = new URLSearchParams(location.search);
+const id = params.get('id') || 'hormuz';
+
+Promise.all([
+  fetch('data/scenarios.json').then(r => r.json()),
+  fetch('data/companies.json').then(r => r.json()),
+  fetch('data/exposure-matrix.json').then(r => r.json()),
+]).then(([scenarios, companies, matrix]) => {
+  const s = scenarios[id];
+  if (!s) {
+    document.getElementById('content').innerHTML = '<div class="section"><h2>Scenario not found</h2><p>Try one of: hormuz, suez, taiwan.</p></div>';
+    return;
+  }
+  document.title = `${s.name} — Cascade`;
+
+  // Header
+  const header = document.getElementById('scenarioHeader');
+  header.innerHTML = `
+    <div class="severity-badge" data-sev="${s.severity}" style="margin-bottom: var(--space-md);">
+      <span style="width:6px;height:6px;border-radius:50%;background:currentColor;"></span>
+      Severity: ${s.severity}
+    </div>
+    <h1>${s.name}</h1>
+    <div class="scenario-meta-row">
+      <div class="item"><div class="label">Region</div><div class="value">${s.region}</div></div>
+      <div class="item"><div class="label">Commodities</div><div class="value">${s.commodities.join(', ')}</div></div>
+      <div class="item"><div class="label">Companies tracked</div><div class="value">${s.companies.length}</div></div>
+    </div>
+  `;
+
+  // Context
+  document.getElementById('scenarioContext').innerHTML = `
+    <p>${s.context}</p>
+    <span class="stat">★ ${s.chokepoint_stat}</span>
+  `;
+
+  // Rows
+  const tbody = document.getElementById('exposureRows');
+  const rows = matrix[id];
+  rows.forEach((row, idx) => {
+    const c = companies[row.ticker];
+    const excerpt = c.excerpts[id];
+    const tr = document.createElement('tr');
+    tr.dataset.idx = idx;
+    tr.innerHTML = `
+      <td><span style="color: var(--text-3); font-family: 'JetBrains Mono', monospace; font-size: 0.86rem;">${String(row.rank).padStart(2,'0')}</span></td>
+      <td class="ticker">${row.ticker}</td>
+      <td class="name">${c.name}</td>
+      <td class="sector hide-mobile">${c.sector}</td>
+      <td class="center"><span class="score-pill">${row.geographic}</span></td>
+      <td class="center"><span class="score-pill">${row.commodity}</span></td>
+      <td class="center"><span class="score-pill">${row.concentration}</span></td>
+      <td class="center"><span class="score-pill composite">${row.composite}</span></td>
+      <td class="hide-mobile"><span class="confidence-tag" data-conf="${row.confidence}">${row.confidence}</span></td>
+      <td class="expand-cell"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L8 7L1 13" stroke="currentColor" stroke-width="1.5"/></svg></td>
+    `;
+    tbody.appendChild(tr);
+
+    // Expansion row
+    const exp = document.createElement('tr');
+    exp.className = 'expansion-row';
+    exp.dataset.for = idx;
+    const kwHighlight = excerpt ? excerpt.excerpt.replace(new RegExp(`(${excerpt.keyword})`, 'gi'), '<mark style="background: var(--accent-soft); color: var(--accent); padding: 1px 4px; border-radius: 3px;">$1</mark>') : '';
+    exp.innerHTML = `
+      <td colspan="10">
+        <div class="expansion-inner">
+          <div class="expansion-note"><strong>${c.name}</strong> — ${row.note}</div>
+          ${excerpt ? `
+          <div class="evidence-block">
+            <div class="evidence-keyword">${excerpt.keyword}</div>
+            <div class="evidence-quote">"${kwHighlight}"</div>
+            <div class="evidence-meta">
+              <span><strong>Source:</strong> ${c.name} · FY${c.fy} 10-K · filed ${c.filing_date}</span>
+              <a href="${c.filing_url}" target="_blank" rel="noopener">View on SEC.gov ↗</a>
+              <span>CIK ${c.cik}</span>
+            </div>
+          </div>
+          ` : '<div class="evidence-block"><div class="evidence-quote">No verbatim excerpt available for this row.</div></div>'}
+        </div>
+      </td>
+    `;
+    tbody.appendChild(exp);
+
+    tr.addEventListener('click', () => {
+      const isOpen = tr.classList.toggle('expanded');
+      exp.classList.toggle('show', isOpen);
+    });
+  });
+});
+</script>
+
+</body>
+</html>

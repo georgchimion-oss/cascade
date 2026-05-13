@@ -1,0 +1,79 @@
+{
+  "hormuz": {
+    "id": "hormuz",
+    "name": "Strait of Hormuz Disruption",
+    "region": "Persian Gulf / Iran",
+    "commodities": [
+      "Crude oil",
+      "LNG",
+      "Refined products",
+      "Petrochemicals"
+    ],
+    "severity": "high",
+    "chokepoint_stat": "~20% of global oil & ~20% of global LNG transit a 21-nautical-mile-wide passage",
+    "context": "Iran has periodically threatened to close or restrict the Strait of Hormuz in response to sanctions or military escalation. A full or partial closure would disrupt Persian Gulf crude exports from Saudi Arabia, Iraq, UAE, Kuwait, and Qatar, plus most Qatari LNG. Public US filers with material exposure include oil majors, oilfield services, refiners, and shipping/logistics names with Middle East operations.",
+    "companies": [
+      "XOM",
+      "CVX",
+      "SLB",
+      "HAL",
+      "PARR",
+      "CLB",
+      "TTI",
+      "NCSM"
+    ]
+  },
+  "suez": {
+    "id": "suez",
+    "name": "Suez Canal & Bab-el-Mandeb Closure",
+    "region": "Red Sea / Egypt",
+    "commodities": [
+      "Container freight",
+      "Finished goods",
+      "Vehicles",
+      "Agricultural commodities"
+    ],
+    "severity": "high",
+    "chokepoint_stat": "~12% of global trade by value; the primary Asia\u2194Europe maritime lifeline",
+    "context": "Houthi attacks on shipping in the Red Sea (Dec 2023 \u2192 present) forced many carriers to re-route around the Cape of Good Hope, adding ~10-14 days and substantially raising freight costs. Closure of the Suez Canal \u2014 through Bab-el-Mandeb chokepoint disruption or a direct grounding event \u2014 would compound the impact. Public US filers with material exposure include marine shippers, large retailers, apparel companies, and global logistics names.",
+    "companies": [
+      "INSW",
+      "LPG",
+      "ARRY",
+      "COCO",
+      "RL",
+      "GIII",
+      "CHRW",
+      "WSM",
+      "ULH",
+      "LAKE"
+    ]
+  },
+  "taiwan": {
+    "id": "taiwan",
+    "name": "Taiwan Strait Blockade",
+    "region": "East Asia / Taiwan Strait",
+    "commodities": [
+      "Semiconductors",
+      "Advanced packaging",
+      "ICT components"
+    ],
+    "severity": "extreme",
+    "chokepoint_stat": "TSMC fabs >60% of global foundry revenue and >90% of leading-edge nodes",
+    "context": "A Taiwan Strait blockade or military escalation would interrupt the global semiconductor supply chain at a level no fab elsewhere can replace in the short term. Apple, NVIDIA, AMD, and other leading designers concentrate wafer production with TSMC. Memory (Micron), equipment (Applied Materials, Lam Research), and materials (Entegris) have material Taiwan exposure as well. Most US public companies' 10-Ks now name Taiwan in geopolitical-risk language.",
+    "companies": [
+      "AAPL",
+      "NVDA",
+      "AMD",
+      "INTC",
+      "MU",
+      "AMAT",
+      "LRCX",
+      "FOXF",
+      "CRSR",
+      "HPQ",
+      "UI",
+      "ENTG"
+    ]
+  }
+}

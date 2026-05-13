@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cascade — Supply Chain Exposure POC</title>
+<meta name="description" content="When the world breaks, whose supply chain breaks with it? Cascade maps maritime-chokepoint disruptions to ranked exposure across S&P-large-cap public companies using only free public data.">
+<meta property="og:title" content="Cascade — Supply Chain Exposure POC">
+<meta property="og:description" content="When the world breaks, whose supply chain breaks with it?">
+<meta property="og:url" content="https://cascade.georg.miami">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand"><span class="brand-dot"></span>Cascade</a>
+    <div class="nav-links">
+      <a href="methodology.html">Methodology</a>
+      <a href="https://github.com/georgchimion-oss/cascade" target="_blank" rel="noopener">GitHub</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Public-data POC · v1 · 2026-05-13</div>
+  <h1>When the world breaks,<br><span class="accent">whose supply chain breaks with it?</span></h1>
+  <p class="hero-sub">
+    Cascade maps maritime-chokepoint disruptions to ranked exposure across US public companies — using only free public data: SEC EDGAR filings, UN Comtrade, GDELT, Sentinel imagery. Every claim is traceable to a real 10-K filing.
+  </p>
+  <div class="hero-meta">
+    <span>★ 3 scenarios live</span>
+    <span>◆ 30 public companies tracked</span>
+    <span>● 30 verbatim SEC filing excerpts</span>
+  </div>
+</header>
+
+<section class="section">
+  <div class="section-header">
+    <h2>Maritime chokepoints</h2>
+    <div class="label">Click an active region</div>
+  </div>
+  <div class="map-wrap">
+    <svg class="map-svg" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="World map showing 5 maritime chokepoints">
+      <!-- Stylized continents -->
+      <!-- North America -->
+      <path class="continent" d="M55 75 L140 60 L185 75 L210 110 L210 150 L185 180 L155 195 L130 200 L100 215 L78 200 L60 170 L55 130 Z"/>
+      <!-- Central America -->
+      <path class="continent" d="M155 200 L180 215 L200 225 L195 245 L180 248 L165 240 L150 230 L145 210 Z"/>
+      <!-- South America -->
+      <path class="continent" d="M195 250 L220 248 L240 270 L246 305 L230 332 L210 340 L195 325 L185 300 L188 275 Z"/>
+      <!-- Europe -->
+      <path class="continent" d="M360 80 L420 70 L450 85 L455 115 L440 130 L410 130 L385 120 L370 105 Z"/>
+      <!-- Africa -->
+      <path class="continent" d="M380 145 L440 135 L470 160 L485 200 L475 245 L450 280 L420 295 L395 285 L380 250 L375 210 L378 175 Z"/>
+      <!-- Middle East -->
+      <path class="continent" d="M455 130 L500 135 L520 150 L530 170 L520 188 L500 192 L478 180 L465 160 Z"/>
+      <!-- Asia mainland (China + Russia) -->
+      <path class="continent" d="M455 75 L600 50 L680 70 L715 95 L720 130 L700 155 L660 165 L620 170 L585 165 L550 155 L520 140 L495 125 L470 100 Z"/>
+      <!-- India -->
+      <path class="continent" d="M540 160 L575 165 L585 195 L575 220 L555 222 L545 200 L538 178 Z"/>
+      <!-- Southeast Asia -->
+      <path class="continent" d="M620 175 L660 180 L675 200 L668 222 L645 235 L625 225 L615 205 Z"/>
+      <!-- Indonesia -->
+      <path class="continent" d="M640 240 L685 235 L710 245 L705 258 L675 262 L650 258 Z"/>
+      <!-- Australia -->
+      <path class="continent" d="M675 275 L740 270 L760 290 L755 315 L725 325 L690 320 L675 305 Z"/>
+      <!-- Taiwan (small island) -->
+      <path class="continent" d="M695 165 L702 162 L706 170 L702 178 L696 176 Z"/>
+
+      <!-- ====== CHOKEPOINTS ====== -->
+
+      <!-- Strait of Hormuz (Persian Gulf) -->
+      <g class="choke" data-id="hormuz" onclick="location.href='scenario.html?id=hormuz'">
+        <circle class="choke-ring" cx="510" cy="165" r="10"/>
+        <circle class="choke-dot" cx="510" cy="165" r="5"/>
+        <text class="choke-label" x="518" y="160">HORMUZ</text>
+      </g>
+
+      <!-- Bab-el-Mandeb / Red Sea -->
+      <g class="choke choke-inactive">
+        <circle class="choke-dot choke-dot-inactive" cx="482" cy="210" r="4"/>
+        <text class="choke-label choke-label-inactive" x="490" y="214">BAB-EL-MANDEB</text>
+      </g>
+
+      <!-- Suez Canal -->
+      <g class="choke" data-id="suez" onclick="location.href='scenario.html?id=suez'">
+        <circle class="choke-ring" cx="468" cy="160" r="10"/>
+        <circle class="choke-dot" cx="468" cy="160" r="5"/>
+        <text class="choke-label" x="395" y="154">SUEZ CANAL</text>
+      </g>
+
+      <!-- Strait of Malacca -->
+      <g class="choke choke-inactive">
+        <circle class="choke-dot choke-dot-inactive" cx="640" cy="232" r="4"/>
+        <text class="choke-label choke-label-inactive" x="648" y="236">MALACCA</text>
+      </g>
+
+      <!-- Taiwan Strait -->
+      <g class="choke" data-id="taiwan" onclick="location.href='scenario.html?id=taiwan'">
+        <circle class="choke-ring" cx="685" cy="170" r="10"/>
+        <circle class="choke-dot" cx="685" cy="170" r="5"/>
+        <text class="choke-label" x="692" y="166">TAIWAN STRAIT</text>
+      </g>
+
+      <!-- Panama Canal -->
+      <g class="choke choke-inactive">
+        <circle class="choke-dot choke-dot-inactive" cx="180" cy="240" r="4"/>
+        <text class="choke-label choke-label-inactive" x="188" y="244">PANAMA</text>
+      </g>
+    </svg>
+    <div class="map-legend">
+      <span><span class="legend-dot legend-active"></span>Modeled in v1</span>
+      <span><span class="legend-dot legend-inactive"></span>Tracked but not modeled (v2)</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>Scenarios</h2>
+    <div class="label">Pick a chokepoint</div>
+  </div>
+  <div class="scenarios-grid" id="scenarioGrid"></div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>What the filings actually say</h2>
+    <div class="label">From a real 10-K</div>
+  </div>
+  <div class="insight-quote">
+    <div class="insight-quote-mark">"</div>
+    <blockquote>
+      The Russia-Ukraine war, the Israel-Palestine conflict, the political activity in Venezuela, Houthi-related disruptions in the Red Sea, and tensions involving Iran and the Strait of Hormuz have all continued to disrupt global trade patterns, increase crude oil price volatility, and, at times, increase freight costs and delivery times.
+    </blockquote>
+    <div class="attribution">
+      <strong>Par Pacific Holdings (PARR)</strong> · 2025 Annual Report (10-K) · Filed 2026-02-25 ·
+      <a href="https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm" target="_blank" rel="noopener">View source ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>How Cascade works</h2>
+    <div class="label">v1 — hand-curated</div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>EDGAR full-text search</h4>
+      <p>Find every 10-K from 2024-onward that mentions the scenario keyword ("Strait of Hormuz", "Red Sea", "Taiwan + single source") via <code>efts.sec.gov</code>.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Verbatim extraction</h4>
+      <p>Pull the actual filing from SEC.gov, locate the sentence containing the keyword, capture the surrounding paragraph as quoted evidence.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Tri-axis scoring</h4>
+      <p>Score 0–3 on geographic exposure, commodity exposure, and concentration/single-source risk. Composite 0–9 with explicit/implicit/inferred confidence tier.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>What Cascade can and cannot see</h2>
+    <div class="label">Honest limits</div>
+  </div>
+  <div class="scenarios-grid">
+    <div class="scenario-card" style="cursor:default" onclick="event.preventDefault()">
+      <h3 style="color: var(--status-green)">✓ Visible to Cascade</h3>
+      <ul style="color: var(--text-2); padding-left: 1.4em; line-height: 1.8; font-size: 0.95rem;">
+        <li>Public US 10-K and 10-Q risk-factor disclosures</li>
+        <li>Disclosed tier-1 supplier concentration (per Reg S-K)</li>
+        <li>Geographic and commodity exposure language</li>
+        <li>Corporate subsidiary trees (Exhibit 21)</li>
+        <li>Historical AIS vessel positions</li>
+        <li>Country-level bilateral trade via UN Comtrade</li>
+      </ul>
+    </div>
+    <div class="scenario-card" style="cursor:default" onclick="event.preventDefault()">
+      <h3 style="color: var(--status-red)">✗ Hidden from Cascade</h3>
+      <ul style="color: var(--text-2); padding-left: 1.4em; line-height: 1.8; font-size: 0.95rem;">
+        <li>Tier-2 and tier-3 suppliers (Sayari/Panjiva territory)</li>
+        <li>Private US and foreign companies</li>
+        <li>China customs at granular level</li>
+        <li>Real-time cargo manifests / bills of lading</li>
+        <li>Air, truck, rail manifests (not public records)</li>
+        <li>Anything a company chose not to disclose under principles-based Reg S-K</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-disclaimer">
+      Built as a POC. Data current as of 2026-05-13. Not investment advice.
+      Every excerpt is traceable to a real SEC filing on EDGAR — verify before quoting.
+    </div>
+    <div class="footer-links">
+      <a href="methodology.html">Methodology</a>
+      <a href="https://github.com/georgchimion-oss/cascade" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://georg.miami">georg.miami</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Theme toggle
+const toggle = document.getElementById('themeToggle');
+const stored = localStorage.getItem('cascade-theme');
+if (stored) document.documentElement.setAttribute('data-theme', stored);
+function updateBtn() {
+  toggle.textContent = document.documentElement.getAttribute('data-theme') === 'light' ? '☀' : '☾';
+}
+updateBtn();
+toggle.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('cascade-theme', next);
+  updateBtn();
+});
+
+// Load scenarios
+fetch('data/scenarios.json')
+  .then(r => r.json())
+  .then(data => {
+    const grid = document.getElementById('scenarioGrid');
+    Object.values(data).forEach(s => {
+      const card = document.createElement('a');
+      card.href = `scenario.html?id=${s.id}`;
+      card.className = 'scenario-card';
+      card.innerHTML = `
+        <div class="severity-badge" data-sev="${s.severity}">
+          <span style="width:5px;height:5px;border-radius:50%;background:currentColor;"></span>
+          ${s.severity}
+        </div>
+        <h3>${s.name}</h3>
+        <div class="region">${s.region}</div>
+        <div class="commodity-chips">
+          ${s.commodities.map(c => `<span class="chip">${c}</span>`).join('')}
+        </div>
+        <div class="stat">${s.chokepoint_stat}</div>
+        <div class="meta">
+          <span><strong>${s.companies.length}</strong> companies tracked</span>
+          <span class="arrow">→</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+</script>
+
+</body>
+</html>

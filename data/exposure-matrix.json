@@ -1,0 +1,308 @@
+{
+  "hormuz": [
+    {
+      "ticker": "PARR",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 2,
+      "composite": 8,
+      "confidence": "explicit",
+      "note": "Names 'Strait of Hormuz' and 'Iran' tensions explicitly in risk factors.",
+      "rank": 1
+    },
+    {
+      "ticker": "CLB",
+      "geographic": 3,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 7,
+      "confidence": "explicit",
+      "note": "Names Strait of Hormuz attacks on infrastructure in 10-K.",
+      "rank": 2
+    },
+    {
+      "ticker": "CVX",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 1,
+      "composite": 7,
+      "confidence": "implicit",
+      "note": "Operates Tengiz/Karachaganak/Wafra; uses 'Middle East' framing post-Reg-S-K.",
+      "rank": 3
+    },
+    {
+      "ticker": "SLB",
+      "geographic": 3,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 7,
+      "confidence": "explicit",
+      "note": "Discloses Iran wind-down and Middle East/North Africa as a top Basin.",
+      "rank": 4
+    },
+    {
+      "ticker": "TTI",
+      "geographic": 3,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 7,
+      "confidence": "explicit",
+      "note": "Explicitly names Strait of Hormuz closure risk.",
+      "rank": 5
+    },
+    {
+      "ticker": "XOM",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 1,
+      "composite": 7,
+      "confidence": "implicit",
+      "note": "Major Saudi/UAE operations; uses 'Middle East' language rather than naming chokepoint.",
+      "rank": 6
+    },
+    {
+      "ticker": "HAL",
+      "geographic": 3,
+      "commodity": 2,
+      "concentration": 1,
+      "composite": 6,
+      "confidence": "implicit",
+      "note": "Middle East/Asia is a primary geographic region.",
+      "rank": 7
+    },
+    {
+      "ticker": "NCSM",
+      "geographic": 2,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 6,
+      "confidence": "explicit",
+      "note": "Names Iran/Middle East/Strait of Hormuz tensions.",
+      "rank": 8
+    }
+  ],
+  "suez": [
+    {
+      "ticker": "INSW",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 3,
+      "composite": 9,
+      "confidence": "explicit",
+      "note": "Tanker operator with explicit Red Sea/Suez exposure across the fleet.",
+      "rank": 1
+    },
+    {
+      "ticker": "LPG",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 3,
+      "composite": 9,
+      "confidence": "explicit",
+      "note": "LPG carriers explicitly re-routing around the Cape due to Red Sea attacks.",
+      "rank": 2
+    },
+    {
+      "ticker": "ARRY",
+      "geographic": 2,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 6,
+      "confidence": "explicit",
+      "note": "Disclosed Red Sea container disruption and Asia port congestion.",
+      "rank": 3
+    },
+    {
+      "ticker": "COCO",
+      "geographic": 2,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 6,
+      "confidence": "explicit",
+      "note": "Explicitly notes Gulf of Aden / Red Sea avoidance and pricing instability.",
+      "rank": 4
+    },
+    {
+      "ticker": "GIII",
+      "geographic": 2,
+      "commodity": 2,
+      "concentration": 1,
+      "composite": 5,
+      "confidence": "explicit",
+      "note": "Suez Canal & Red Sea disruption named as material risk to apparel supply chain.",
+      "rank": 5
+    },
+    {
+      "ticker": "RL",
+      "geographic": 2,
+      "commodity": 2,
+      "concentration": 1,
+      "composite": 5,
+      "confidence": "explicit",
+      "note": "Names Red Sea crisis and related freight cost / inventory risk.",
+      "rank": 6
+    },
+    {
+      "ticker": "ULH",
+      "geographic": 2,
+      "commodity": 2,
+      "concentration": 1,
+      "composite": 5,
+      "confidence": "explicit",
+      "note": "Names Persian Gulf, Strait of Hormuz, Red Sea as key passages.",
+      "rank": 7
+    },
+    {
+      "ticker": "WSM",
+      "geographic": 2,
+      "commodity": 2,
+      "concentration": 1,
+      "composite": 5,
+      "confidence": "explicit",
+      "note": "Names both Suez Canal AND Strait of Hormuz disruption; Cape rerouting.",
+      "rank": 8
+    },
+    {
+      "ticker": "CHRW",
+      "geographic": 2,
+      "commodity": 1,
+      "concentration": 1,
+      "composite": 4,
+      "confidence": "explicit",
+      "note": "Logistics broker disclosing carrier avoidance of Suez Canal.",
+      "rank": 9
+    },
+    {
+      "ticker": "LAKE",
+      "geographic": 2,
+      "commodity": 1,
+      "concentration": 1,
+      "composite": 4,
+      "confidence": "explicit",
+      "note": "Disclosed shipping restrictions from Iran-related Middle East instability.",
+      "rank": 10
+    }
+  ],
+  "taiwan": [
+    {
+      "ticker": "AAPL",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 3,
+      "composite": 9,
+      "confidence": "implicit",
+      "note": "Greater China reporting segment includes Taiwan; final assembly + chips concentrated there.",
+      "rank": 1
+    },
+    {
+      "ticker": "AMD",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 3,
+      "composite": 9,
+      "confidence": "explicit",
+      "note": "Explicitly names TSMC for wafer production \u2014 single-foundry concentration.",
+      "rank": 2
+    },
+    {
+      "ticker": "NVDA",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 3,
+      "composite": 9,
+      "confidence": "explicit",
+      "note": "Explicitly names TSMC + Samsung as foundry partners; supply concentrated in Asia.",
+      "rank": 3
+    },
+    {
+      "ticker": "ENTG",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 2,
+      "composite": 8,
+      "confidence": "explicit",
+      "note": "New Kaohsiung Science Park facility in Taiwan; chemicals/materials single-source risk.",
+      "rank": 4
+    },
+    {
+      "ticker": "LRCX",
+      "geographic": 3,
+      "commodity": 2,
+      "concentration": 3,
+      "composite": 8,
+      "confidence": "explicit",
+      "note": "Taiwan named as critical customer geography; discloses product concentration risk.",
+      "rank": 5
+    },
+    {
+      "ticker": "MU",
+      "geographic": 3,
+      "commodity": 3,
+      "concentration": 2,
+      "composite": 8,
+      "confidence": "explicit",
+      "note": "Memory fab and back-end manufacturing co-located in Taiwan + Singapore.",
+      "rank": 6
+    },
+    {
+      "ticker": "AMAT",
+      "geographic": 3,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 7,
+      "confidence": "explicit",
+      "note": "Distributed manufacturing \u2014 Taiwan named among countries; export-control sensitive.",
+      "rank": 7
+    },
+    {
+      "ticker": "HPQ",
+      "geographic": 2,
+      "commodity": 3,
+      "concentration": 2,
+      "composite": 7,
+      "confidence": "explicit",
+      "note": "Names Taiwan macroeconomic/geopolitical exposure + single-source component risk.",
+      "rank": 8
+    },
+    {
+      "ticker": "INTC",
+      "geographic": 2,
+      "commodity": 3,
+      "concentration": 2,
+      "composite": 7,
+      "confidence": "explicit",
+      "note": "Discloses 'rising tensions between mainland China and Taiwan' as a geopolitical risk.",
+      "rank": 9
+    },
+    {
+      "ticker": "CRSR",
+      "geographic": 2,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 6,
+      "confidence": "implicit",
+      "note": "Production/operations infrastructure includes Taiwan for components.",
+      "rank": 10
+    },
+    {
+      "ticker": "UI",
+      "geographic": 1,
+      "commodity": 2,
+      "concentration": 2,
+      "composite": 5,
+      "confidence": "implicit",
+      "note": "Mentions Asia Pacific conflict risk and product concentration.",
+      "rank": 11
+    },
+    {
+      "ticker": "FOXF",
+      "geographic": 1,
+      "commodity": 1,
+      "concentration": 1,
+      "composite": 3,
+      "confidence": "implicit",
+      "note": "Names Taiwan in broader geopolitical and market disruption risk language.",
+      "rank": 12
+    }
+  ]
+}
