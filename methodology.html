@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Methodology — Cascade</title>
+<title>Methodology · Cascade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%230e7490'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -86,9 +87,9 @@ Static render                → cascade.georg.miami</pre>
 
   <h3>Confidence tiers</h3>
   <ul>
-    <li><span class="confidence-tag" data-conf="explicit">Explicit</span> — the 10-K names the specific region, chokepoint, or supplier by name.</li>
-    <li><span class="confidence-tag" data-conf="implicit">Implicit</span> — the filing describes a dependency that includes the chokepoint but does not call it out by name.</li>
-    <li><span class="confidence-tag" data-conf="inferred">Inferred</span> — score relies on industry context plus a thin disclosure. Flagged in the UI.</li>
+    <li><span class="confidence-tag" data-conf="explicit">Explicit</span>: the 10-K names the specific region, chokepoint, or supplier by name.</li>
+    <li><span class="confidence-tag" data-conf="implicit">Implicit</span>: the filing describes a dependency that includes the chokepoint but does not call it out by name.</li>
+    <li><span class="confidence-tag" data-conf="inferred">Inferred</span>: score relies on industry context plus a thin disclosure. Flagged in the UI.</li>
   </ul>
 
   <h3>A worked example</h3>
@@ -98,11 +99,11 @@ Static render                → cascade.georg.miami</pre>
   </blockquote>
   <ul>
     <li>Geographic = 3 (names Iran + Strait of Hormuz explicitly)</li>
-    <li>Commodity = 3 (crude oil — exactly what transits the chokepoint)</li>
+    <li>Commodity = 3 (crude oil, exactly what transits the chokepoint)</li>
     <li>Concentration = 2 (refining is single-source dependent on crude feedstock supply)</li>
     <li><strong style="color:var(--text);font-weight:500;">Composite = 8, Confidence = Explicit</strong></li>
   </ul>
-  <p>By contrast, ExxonMobil's 2025 10-K does not use the phrase "Strait of Hormuz" anywhere. Its Middle East presence is described through Saudi-joint-venture segment data plus general "geopolitical" risk-factor language. That earns implicit confidence at the same geographic level — a different evidence quality despite higher absolute exposure. This contrast is the most important insight from the v1 corpus.</p>
+  <p>By contrast, ExxonMobil's 2025 10-K does not use the phrase "Strait of Hormuz" anywhere. Its Middle East presence is described through Saudi-joint-venture segment data plus general "geopolitical" risk-factor language. That earns implicit confidence at the same geographic level: a different evidence quality despite higher absolute exposure. This contrast is the most important insight from the v1 corpus.</p>
 
   <h2><span class="num">§ 03</span>Data sources used in v1</h2>
   <table class="source-table">
@@ -125,13 +126,13 @@ Static render                → cascade.georg.miami</pre>
       <tr><th>Source</th><th>Why deferred</th><th>Reserved for</th></tr>
     </thead>
     <tbody>
-      <tr><td>GDELT 2.0</td><td>Real-time triggering not needed for static demo</td><td>v2 — live event auto-fire</td></tr>
-      <tr><td>ImportYeti</td><td>Scraping fragility; rate-limited free tier</td><td>v2/v3 — tier-1 supplier validation</td></tr>
-      <tr><td>AISStream.io</td><td>Real-time AIS unnecessary for cached scenarios</td><td>v3 — chokepoint vessel-density overlay</td></tr>
-      <tr><td>ACLED</td><td>Registration barrier; weekly cadence</td><td>v2 — geopolitical violence overlay</td></tr>
-      <tr><td>GLEIF LEI</td><td>Entity resolution unnecessary at v1 scale</td><td>v2 — disambiguate 500+ filers</td></tr>
-      <tr><td>Wikidata SPARQL</td><td>Sparse for non-US subsidiaries</td><td>v2 — foreign-supplier graph</td></tr>
-      <tr><td>Bloomberg SPLC · FactSet SCR · Sayari · Panjiva</td><td>Paid · the moat for commercial tools</td><td>Deliberately not matched — Cascade stops at the free-data ceiling</td></tr>
+      <tr><td>GDELT 2.0</td><td>Real-time triggering not needed for static demo</td><td>v2: live event auto-fire</td></tr>
+      <tr><td>ImportYeti</td><td>Scraping fragility; rate-limited free tier</td><td>v2/v3: tier-1 supplier validation</td></tr>
+      <tr><td>AISStream.io</td><td>Real-time AIS unnecessary for cached scenarios</td><td>v3: chokepoint vessel-density overlay</td></tr>
+      <tr><td>ACLED</td><td>Registration barrier; weekly cadence</td><td>v2: geopolitical violence overlay</td></tr>
+      <tr><td>GLEIF LEI</td><td>Entity resolution unnecessary at v1 scale</td><td>v2: disambiguate 500+ filers</td></tr>
+      <tr><td>Wikidata SPARQL</td><td>Sparse for non-US subsidiaries</td><td>v2: foreign-supplier graph</td></tr>
+      <tr><td>Bloomberg SPLC · FactSet SCR · Sayari · Panjiva</td><td>Paid · the moat for commercial tools</td><td>Deliberately not matched. Cascade stops at the free-data ceiling</td></tr>
     </tbody>
   </table>
 
@@ -140,7 +141,7 @@ Static render                → cascade.georg.miami</pre>
   <p>The practical effect for Cascade:</p>
   <ul>
     <li>Some public companies that <em>would have</em> disclosed supplier identity under the old rule are now legally permitted to stay silent.</li>
-    <li>Risk-factor disclosures (Item 1A) and MD&amp;A (Item 7) remain the practical homes for chokepoint language — but it is unstructured prose, not tagged data.</li>
+    <li>Risk-factor disclosures (Item 1A) and MD&amp;A (Item 7) remain the practical homes for chokepoint language, but it is unstructured prose, not tagged data.</li>
     <li>No XBRL concept tags supplier identity. Supplier extraction is fundamentally an NLP problem.</li>
   </ul>
   <p>This shift is exactly why Cascade names the dimensions of <em>what's disclosed vs. what's hidden</em> as a feature rather than a footnote.</p>

@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scenario — Cascade</title>
+<title>Scenario · Cascade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%230e7490'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -61,7 +62,7 @@
     <div class="exposure-toolbar">
       <div class="left">
         <h2>Exposure ranking</h2>
-        <span class="count" id="exposureCount">— companies</span>
+        <span class="count" id="exposureCount">… companies</span>
       </div>
       <span class="tag-label">Tap any row for the 10-K excerpt</span>
     </div>
@@ -69,7 +70,7 @@
     <details class="collapse">
       <summary>How to read this table</summary>
       <div class="collapse-body">
-        <p style="margin-bottom:14px;"><strong style="color:var(--text);font-weight:500;">Rows are grouped by impact type</strong> — top of the list is whose supply chain is most directly affected:</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--text);font-weight:500;">Rows are grouped by impact type.</strong> Top of the list is whose supply chain is most directly affected:</p>
         <div style="display:grid;gap:10px;margin-bottom:18px;">
           <div style="display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;">
             <span class="impact-tag" data-impact="SUPPLY_CHAIN">Supply chain</span>
@@ -89,7 +90,7 @@
           </div>
         </div>
 
-        <p style="margin-bottom:10px;"><strong style="color:var(--text);font-weight:500;">Scoring</strong> — each company gets three scores from 0 to 3, summed into a composite (0–9). The composite cell heats up: cyan → amber → crimson as exposure grows.</p>
+        <p style="margin-bottom:10px;"><strong style="color:var(--text);font-weight:500;">Scoring:</strong> each company gets three scores from 0 to 3, summed into a composite (0–9). The composite cell heats up: cyan → amber → crimson as exposure grows.</p>
         <div class="score-explainer">
           <div class="axis"><div class="axis-name">GEOGRAPHIC</div><div class="score">0–3</div><div>Does the 10-K name the affected region in Item 1A (Risk Factors) or Item 7 (MD&A)?</div></div>
           <div class="axis"><div class="axis-name">COMMODITY</div><div class="score">0–3</div><div>Does the company depend on a commodity that transits the chokepoint?</div></div>
@@ -143,7 +144,7 @@
 const params = new URLSearchParams(location.search);
 const id = params.get('id') || 'hormuz';
 
-// THEATER configs — overlay SVG positions calibrated to local NASA imagery (2400x900 → viewBox 1600x600, 8:3 aspect)
+// THEATER configs: overlay SVG positions calibrated to local NASA imagery (2400x900 → viewBox 1600x600, 8:3 aspect)
 const theaters = {
   hormuz: {
     img: 'assets/sat/hormuz.jpg',
@@ -381,7 +382,7 @@ Promise.all([
     document.getElementById('content').innerHTML = '<div class="exposure-wrap"><h2>Scenario not found</h2><p>Try one of: hormuz, suez, taiwan.</p></div>';
     return;
   }
-  document.title = `${s.name} — Cascade`;
+  document.title = `${s.name} · Cascade`;
 
   // Satellite hero
   document.getElementById('satBg').src = t.img;
@@ -467,7 +468,7 @@ Promise.all([
             <div class="expansion-quote-pane">
               ${excerpt ? `<span class="kw">KEYWORD · ${excerpt.keyword}</span>` : ''}
               <div class="expansion-quote">${excerpt ? `“${kwHighlight}”` : 'No verbatim excerpt available for this row.'}</div>
-              <div class="expansion-note"><strong style="color:var(--text);font-weight:500;">${c.name}</strong> — ${row.note}</div>
+              <div class="expansion-note"><strong style="color:var(--text);font-weight:500;">${c.name}:</strong> ${row.note}</div>
             </div>
             <div class="expansion-meta-pane">
               <div class="meta-row"><span class="meta-k">Filer</span><span class="meta-v">${c.name}</span></div>
